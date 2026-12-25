@@ -5,9 +5,16 @@ dist/
 coverage/
 playwright-report/
 test-results/
+/.playwright-mcp/
+/.github/modernize/.runtime/
+.eslintcache
+npm-debug.log*
 *.tsbuildinfo
 .env*
 !.env.example
+*.pem
+*.key
+*.pfx
 .vercel/
 .DS_Store
 Thumbs.db

@@ -8,14 +8,34 @@ Esta guía explica cómo ver el portfolio en tu ordenador, dónde está su conte
 
 ### Preparación
 
-Necesitas **Node.js 22.13.0 o superior**, según `package.json`, y npm. El archivo `.nvmrc` indica la rama Node 22. Puedes comprobar qué versiones está usando tu terminal con:
+El mínimo de `package.json` es **Node.js 22.13.0**. Para reproducir la configuración de integración continua, usa **22.24.0** con **npm 10.9.9**. La versión exacta de Node se guarda en `.nvmrc`.
+
+En Windows PowerShell con **fnm** configurado, abre una terminal nueva en la carpeta del proyecto o entra con `cd`. Si el editor estaba abierto al instalar fnm, ciérralo y vuelve a abrirlo para que reciba el nuevo PATH. Comprueba las versiones antes de instalar paquetes.
 
 ```powershell
 node --version
 npm --version
 ```
 
-Si tienes una versión anterior de Node, actualízala antes de instalar las dependencias. Después, vuelve a abrir la terminal para que reconozca la nueva versión.
+Si aún aparece otra versión, ejecuta `fnm use` desde la raíz. Si falta la versión indicada en `.nvmrc`, usa `fnm install` y después `fnm use`. Repite la comprobación. La selección automática se aplica al iniciar PowerShell y con `cd`. Si usas `Set-Location` directamente, ejecuta también `fnm use`.
+
+#### Configurar fnm en otro equipo Windows
+
+1. Instala [fnm](https://github.com/Schniz/fnm) para tu usuario con `winget install --id Schniz.fnm --exact --source winget --scope user` y abre otra terminal.
+2. Desde la raíz del proyecto ejecuta `fnm install`. Si ya tenías Node instalado en Windows y quieres conservarlo fuera de proyectos con versión declarada, ejecuta `fnm default system`.
+3. Comprueba `Test-Path -LiteralPath $PROFILE`. Si existe, haz una copia de seguridad antes de editarlo. Si falta, créalo con `New-Item -ItemType File -Path $PROFILE -Force`. Abre el archivo con `notepad $PROFILE` y añade el siguiente bloque una sola vez. Conserva el contenido anterior.
+
+```powershell
+# fnm - inicio
+if (Get-Command fnm.exe -CommandType Application -ErrorAction SilentlyContinue) {
+    fnm.exe env --use-on-cd --version-file-strategy recursive --resolve-engines=false --shell powershell | Out-String | Invoke-Expression
+}
+# fnm - fin
+```
+
+Al volver a abrir PowerShell, fnm busca `.nvmrc` o `.node-version` en la carpeta y sus antecesoras. Se ha desactivado la selección a partir de `package.json` para evitar cambios inesperados en otros proyectos. Elige `fnm use system` si necesitas el Node original en la sesión.
+
+**Para volver a la configuración anterior**, quita únicamente el bloque delimitado por los comentarios de fnm en `$PROFILE` y abre otra terminal. Si además quieres retirar las instalaciones y ningún proyecto las necesita, desde fuera del porfolio usa `fnm uninstall 22.24.0` y luego `winget uninstall --id Schniz.fnm --exact`. La instalación de Node del sistema se conserva.
 
 ### Primera ejecución
 
@@ -26,7 +46,7 @@ npm ci
 npm run dev
 ```
 
-`npm ci` instala las dependencias con las versiones del archivo `package-lock.json`. Hace falta al preparar el proyecto o cuando cambien esas dependencias; no tienes que ejecutarlo cada vez que edites un texto.
+`npm ci` sustituye `node_modules/` e instala las versiones de `package-lock.json`. Detén antes el servidor del proyecto. Úsalo al preparar el proyecto o cuando cambien esas dependencias.
 
 Cuando el servidor indique que está listo, abre **<http://localhost:3000>**. Si utiliza otro puerto, abre la dirección que muestre la terminal.
 
@@ -222,7 +242,7 @@ Son convenciones de ubicación para tus archivos; esos materiales siguen pendien
 | `postcss.config.mjs`                              | Activa el procesamiento de Tailwind CSS.                                                                          |
 | `eslint.config.mjs`                               | Reglas de revisión de código para Next.js y TypeScript.                                                           |
 | `playwright.config.ts`                            | Configura Chrome, tamaños de pantalla y servidor para las pruebas.                                                |
-| `.nvmrc`                                          | Indica Node 22 a gestores de versiones compatibles.                                                               |
+| `.nvmrc`                                          | Fija la misma versión de Node para gestores compatibles y la integración continua.                                |
 | `.env.example`                                    | Explica la variable de URL pública. `.env.local`, si se crea, contiene la configuración local y no se sube a Git. |
 | `.gitignore`, `.prettierignore`                   | Excluyen archivos generados o privados de Git y archivos innecesarios del formateo, respectivamente.              |
 | `.github/workflows/ci.yml`                        | Comprobaciones automatizadas preparadas para GitHub; su presencia no implica que el proyecto ya esté publicado.   |
@@ -285,7 +305,7 @@ Abre de nuevo <http://localhost:3000>. En este modo debes repetir el build para 
 | Situación                                              | Qué revisar                                                                                                               |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
 | No se reconoce `node` o `npm`                          | Instala una versión de Node compatible y vuelve a abrir la terminal.                                                      |
-| Tu versión de Node es anterior a 22.13.0               | Actualiza Node para cumplir el requisito de `package.json`.                                                               |
+| Tu versión de Node no coincide con `.nvmrc`            | Revisa la [preparación](#preparación) y ejecuta `fnm use` en la raíz del proyecto.                                        |
 | No encuentra `package.json`                            | Comprueba que la terminal esté en `lorena-portfolio`, no en la carpeta superior.                                          |
 | No encuentra `next` o faltan paquetes                  | Ejecuta `npm ci` dentro del proyecto.                                                                                     |
 | PowerShell bloquea `npm.ps1`                           | Puedes usar `npm.cmd ci` y `npm.cmd run dev`.                                                                             |

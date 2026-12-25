@@ -71,7 +71,7 @@ Para abrir el siguiente chat basta con indicar **fase y objetivo**, **qué se au
 **Objetivo y alcance** · Preparar un entorno estable antes del rediseño. Partir del inventario de 00 y del estado actualizado en 01. Confirmar el alcance de mantenimiento autorizado.
 
 - **Tareas** · Resolver el Node predeterminado incompatible con `engines` y comprobarlo en una terminal nueva. Contrastar `.nvmrc` con CI. Repetir `npm audit` y `npm audit --omit=dev`. Rastrear `cross-spawn`, `minimatch` y `semver` por versión y cadena con `npm explain`. Evaluar mantenimiento de ESLint y compatibilidad con `eslint-config-next`.
-- **Tareas de Git** · Revisar si conviene excluir `.playwright-mcp/` y `.github/modernize/.runtime/`, ya contemplados por Prettier. Evaluar una rama de rediseño sin crearla salvo autorización.
+- **Tareas de Git** · Trabajar en `redesign`, creada por Lorena a partir de `7525152`. Verificar las exclusiones de `.playwright-mcp/` y `.github/modernize/.runtime/`, ya contempladas por Prettier.
 - **Archivos previstos** · `.nvmrc`, `package.json`, `package-lock.json`, `eslint.config.mjs`, `.gitignore`, `.prettierignore` y `.github/workflows/ci.yml` según diagnóstico.
 - **Skills y MCP recomendados** · `pre-release` y `code-review`. Context7 para compatibilidad dudosa y Playwright MCP si hay regresiones visibles.
 - **Comprobaciones y aceptación** · Comparar versiones y avisos antes y después, justificar cada cambio o aplazamiento, comprobar exclusiones con `git check-ignore` y repetir los controles de implementación. Verificar instalación reproducible en un entorno limpio cuando proceda.
@@ -94,6 +94,7 @@ Para abrir el siguiente chat basta con indicar **fase y objetivo**, **qué se au
 - **Tareas de accesibilidad** · Corregir el foco oculto al tabular con menú móvil abierto, la selección incorrecta en 404 y «Back to top» de VisionOps que ahora vuelve a Home. Conservar anclas internas útiles.
 - **Skills y MCP recomendados** · `feature-development`, `frontend-review` y `code-review`. Playwright MCP para navegación y foco. Context7 ante dudas de rutas.
 - **Comprobaciones y aceptación** · Adaptar las pruebas al cambiar los destinos. Ejecutar controles comunes y recorrer Home → Projects → VisionOps → Projects. Probar acceso directo, Atrás, recarga, misma pestaña, 404 sin selección falsa, retorno arriba sin salir de la ficha y Tab/Escape a 390, 600 y 601 px según el menú visible.
+- **Cabecera durante el desplazamiento** · En escritorio y móvil, comprobar que la cabecera permanece accesible al recorrer cada página y que no tapa contenido, destinos de anclas ni elementos con foco de teclado.
 - **Resultado esperado** · Páginas navegables y pruebas alineadas. Quedan fuera el diseño final de cada módulo y la creación de contenido.
 
 ## Fase 04. Preparación de ilustraciones de Lorena

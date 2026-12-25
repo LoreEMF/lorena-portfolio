@@ -7,7 +7,9 @@ export default defineConfig([
   ...nextTypeScript,
   globalIgnores([
     ".github/modernize/.runtime/**",
+    ".playwright-mcp/**",
     ".next/**",
+    "coverage/**",
     "out/**",
     "dist/**",
     "next-env.d.ts",

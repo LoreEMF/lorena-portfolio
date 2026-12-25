@@ -20,12 +20,16 @@ Porfolio personal de Lorena Elena Mohanu sobre ciencia de datos, inteligencia ar
 
 ## Desarrollo local
 
-Necesitas npm y Node.js 22.13.0 o superior según `package.json`. `.nvmrc` selecciona la rama 22 en gestores compatibles. Comprueba `node --version` en la terminal que vas a usar.
+El proyecto requiere Node.js ≥22.13.0. [`.nvmrc`](.nvmrc) fija **22.24.0** para desarrollo y CI. Con [fnm en PowerShell](documentacion.md#preparación), abre una terminal nueva en la raíz y comprueba que usas esa versión y npm 10.9.9. Si hace falta, ejecuta `fnm install` y `fnm use`.
 
 ```bash
+node --version
+npm --version
 npm ci
 npm run dev
 ```
+
+Usa `npm ci` al preparar el proyecto o al cambiar el lockfile. Sustituye `node_modules/`, así que detén antes el servidor del proyecto. Para el trabajo diario basta con `npm run dev`.
 
 Abre `http://localhost:3000` o el puerto que indique la terminal. Las fuentes se sirven localmente mediante Fontsource y `next/font/local`.
 
@@ -121,4 +125,6 @@ Consulta los [materiales pendientes](PROJECT_STATUS.md#contenido-por-completar) 
 
 Las versiones directas están fijadas y el lockfile permite instalaciones reproducibles. Consulta el [entorno observado](PROJECT_STATUS.md#entorno-de-desarrollo) y el plan de [mantenimiento](docs/roadmap.md#fase-01b-mantenimiento-técnico).
 
-El 21/10/2026 se registraron cinco avisos altos en la cadena de desarrollo `eslint-config-next → @next/eslint-plugin-next → fast-glob → micromatch → braces`. La [auditoría del 25/12/2026](docs/verification.md#fase-00) registró nueve avisos de desarrollo, uno crítico. Son resultados históricos. Repetir ambas auditorías npm en 01B antes de decidir cambios.
+El 21/10/2026 se registraron cinco avisos altos en la cadena de desarrollo `eslint-config-next → @next/eslint-plugin-next → fast-glob → micromatch → braces`. La [auditoría del 25/12/2026](docs/verification.md#fase-00) registró nueve avisos de desarrollo, uno crítico. Son resultados históricos.
+
+En [01B](docs/verification.md#fase-01b) se actualizaron dependencias indirectas de desarrollo y ambas auditorías terminaron sin avisos. Repite `npm audit` y `npm audit --omit=dev` al revisar el lockfile. ESLint 9 está fuera de soporte. La migración a 10 requiere revisar la compatibilidad de sus complementos y conservar el límite de cero advertencias.
