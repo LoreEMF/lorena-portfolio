@@ -10,3 +10,5 @@ next-env.d.ts
 *.png
 *.woff
 *.woff2
+.playwright-mcp/
+.github/modernize/.runtime/

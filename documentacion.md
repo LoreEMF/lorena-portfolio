@@ -1,6 +1,6 @@
 # Guía del portfolio
 
-Esta guía explica cómo ver el portfolio en tu ordenador, dónde está su contenido y qué archivos cambiar según lo que quieras hacer. 
+Esta guía explica cómo ver el portfolio en tu ordenador, dónde está su contenido y qué archivos cambiar según lo que quieras hacer.
 
 ## 1. Ver el portfolio en local
 
