@@ -1,18 +1,27 @@
-# Project conventions
+# Convenciones de lorena-portfolio
 
-- Local Next.js App Router portfolio. Preserve TypeScript strict mode, React, Tailwind and Vercel compatibility. Do not add a database or backend without a requirement.
-- Primary design reference: `diseño_porfolio_ideal.png`. Preserve night/ivory alternation, Instrument Serif headings, Manrope body, JetBrains Mono labels and restrained pink accents.
-- Public content stays in English. Personal content lives in `src/content/portfolio.ts`; missing content stays explicit and editable.
-- Never invent experience, skills, projects, images of the owner, results or links. Missing URLs are `null`, never `#` or example domains.
-- VisionOps supports person detection, video processing, annotated output and adjustable confidence thresholds. Tracking and event analysis are planned. Keep the warehouse illustration labelled until real evidence replaces it.
-- Keep project details evidence-based. Reuse project data and sections; adapt technical content to the actual project.
-- Preserve keyboard access, semantic headings, visible focus, mobile navigation, reduced motion and contrast. Decorative graphics must not become fake demos.
-- Canvas must stop offscreen and in hidden tabs, respect reduced motion, cap pixel density and avoid React state updates per frame.
-- Fonts are self-hosted. Prefer local optimized assets in `public/`. Videos require actual files and captions or visual descriptions.
-- Run lint, typecheck, content validation, production build and relevant Playwright tests after substantive changes. Report only checks actually executed.
-- Browser tests use installed Chrome. `PLAYWRIGHT_CHANNEL=chromium` selects Playwright Chromium. Do not commit generated reports, screenshots, `.next`, dependencies, secrets or `.env.local`.
-- Configure a real `NEXT_PUBLIC_SITE_URL` before deployment. Never fabricate a canonical domain.
-- Do not publish, push, create remote repositories or change external services without explicit authorization. This request authorizes local implementation and deployment preparation.
+1. Lee [estado](PROJECT_STATUS.md) y [protocolo y fase](docs/roadmap.md). Según la tarea, consulta [visión](docs/design-vision.md), [sistema visual](docs/design-system.md), [arquitectura](docs/architecture.md) y [verificaciones](docs/verification.md).
+2. Examina los archivos afectados, `git status` y las [skills locales](.agents/skills/). Antes de escribir código, lee la guía pertinente de Next.js instalada.
+3. Limítate al encargo de esta conversación. Conserva el trabajo ajeno. La planificación no autoriza ejecutar fases, crear ramas, hacer commits o push, crear repositorios remotos, publicar ni modificar servicios externos. Estas acciones requieren autorización expresa.
+
+## Aplicación y contenido
+
+- Conserva Next.js App Router, React, TypeScript estricto, Tailwind, CSS y compatibilidad con Vercel. Sin backend propio ni base de datos salvo requisito nuevo.
+- Documentación en español y web en inglés. Centraliza datos personales y proyectos en `src/content/portfolio.ts`. Nunca inventes experiencia, formación, habilidades, proyectos, imágenes de Lorena, tecnologías, métricas, resultados o enlaces. Usa pendientes editables y `null` para URLs ausentes, nunca `#` ni dominios de ejemplo.
+- Reutiliza datos y apartados pertinentes a cada proyecto. VisionOps detecta personas, procesa vídeo, genera vídeo anotado y permite ajustar el umbral de confianza. Seguimiento y análisis de eventos siguen previstos. Conserva el rótulo de ilustración del almacén hasta contar con evidencia real. Ninguna decoración sirve como demo.
+- Fuentes locales. Prioriza recursos optimizados en `public/` cuando se incorporen. Los vídeos requieren archivos reales y subtítulos o descripción visual.
+
+## Rediseño aprobado para sus respectivas fases
+
+- Usa `diseño_porfolio_ideal.png` como referencia. Prevalecen las decisiones de [visión](docs/design-vision.md). Temas globales persistentes noche y día, sin alternar fondos por sección. Instrument Serif, Manrope, JetBrains Mono y rosa contenido.
+- Preserva los originales. Centra a Lorena de cuerpo entero en el Hero con su nombre como título. Retira allí el arte matemático en 05 y reutilízalo en Education de About Me en 07.
+- Páginas internas en la misma pestaña. Home, About Me, Projects con galería de tarjetas, fichas reutilizables y Contact. Admite un único proyecto real.
+- Mantén encabezados semánticos, contraste, teclado, foco visible, menú móvil y movimiento reducido. Canvas con pausa, sin animación fuera de pantalla o en pestañas ocultas, densidad limitada, limpieza al desmontar y sin actualizar estado React por fotograma.
+
+## Verificación
+
+- Tras implementación sustancial, aplica el [protocolo](docs/roadmap.md#protocolo-para-cada-conversación) con `npm run lint`, `typecheck`, `check:content`, `build`, `test:e2e` y `format:check` mediante npm. Revisa cambios visuales con Playwright MCP en ambos temas cuando existan. Chrome local por defecto, `PLAYWRIGHT_CHANNEL=chromium` para Chromium.
+- Informa solo de lo comprobado y sus límites. Actualiza el estado si el alcance lo permite. Excluye informes, capturas, `.next`, dependencias, secretos y `.env.local` de Git. Antes de desplegar configura `NEXT_PUBLIC_SITE_URL` real y reconstruye. Nunca inventes el dominio.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

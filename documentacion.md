@@ -2,6 +2,8 @@
 
 Esta guía explica cómo ver el portfolio en tu ordenador, dónde está su contenido y qué archivos cambiar según lo que quieras hacer.
 
+**Esta guía describe la web actual.** Para retomar el trabajo con Codex, empieza por el [estado del proyecto](PROJECT_STATUS.md) y la [hoja de ruta](docs/roadmap.md). La [dirección creativa](docs/design-vision.md) explica el futuro Hero con Lorena y el traslado del arte a Education. El [sistema visual](docs/design-system.md) describe los temas globales y la [arquitectura](docs/architecture.md) compara las anclas de hoy con las páginas previstas.
+
 ## 1. Ver el portfolio en local
 
 ### Preparación
@@ -17,10 +19,9 @@ Si tienes una versión anterior de Node, actualízala antes de instalar las depe
 
 ### Primera ejecución
 
-Abre una terminal en la carpeta del proyecto. En PowerShell:
+Abre la carpeta `lorena-portfolio` en tu editor e inicia una terminal de PowerShell en ella. Comprueba que ves `package.json` antes de ejecutar estos comandos.
 
 ```powershell
-cd "C:\Users\loren\Downloads\Projects\lorena-portfolio"
 npm ci
 npm run dev
 ```
@@ -85,7 +86,7 @@ lorena-portfolio/
 └── diseño_porfolio_ideal.png      Referencia visual
 ```
 
-La carpeta `public/` **todavía no existe** en la estructura revisada. Se creará cuando añadas archivos reales como el CV, una foto o un vídeo. Las ilustraciones actuales se dibujan mediante código y las fuentes proceden de los paquetes locales de Fontsource.
+La carpeta `public/` **todavía no existe** en la estructura revisada. Se creará cuando añadas recursos como el CV, una foto, un vídeo o copias optimizadas de las ilustraciones. Los gráficos que ves hoy se dibujan mediante código y las fuentes proceden de los paquetes locales de Fontsource. Los originales `personaje_lorena_dia.png` y `personaje_lorena_noche.png` están en la raíz y se conservan sin cambios.
 
 ## 3. El archivo principal de contenido: `src/content/portfolio.ts`
 
@@ -95,7 +96,7 @@ Empieza por [src/content/portfolio.ts](src/content/portfolio.ts) cuando quieras 
 
 | Campo                   | Qué contiene o controla                                                                                                                 |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`, `fullName`      | Nombre corto y nombre profesional completo. Donde se utiliza `displayName`, se da prioridad a `fullName` si está definido.              |
+| `name`, `fullName`      | `name` ya contiene el nombre completo. Donde se utiliza `displayName`, se da prioridad a `fullName` si está definido.                   |
 | `role`                  | Descripción del perfil profesional. Actualmente está declarada en los datos, pero no se muestra automáticamente en la página principal. |
 | `introduction`, `about` | Los dos párrafos personales de About.                                                                                                   |
 | `seeking`               | El mensaje de disponibilidad de la portada.                                                                                             |
@@ -166,7 +167,7 @@ Los datos personales se centralizan en `portfolio.ts`, pero **no todos los texto
 
 La referencia visual es `diseño_porfolio_ideal.png`: fondos azul noche y marfil, acentos rosas discretos, Instrument Serif para titulares, Manrope para texto y JetBrains Mono para etiquetas. Las fuentes se cargan en `layout.tsx` desde archivos instalados por Fontsource y se sirven localmente.
 
-### El archivo que tienes abierto: `generative-field.tsx`
+### El arte matemático de `generative-field.tsx`
 
 Este componente dibuja un nudo paramétrico con curvas y puntos, proyectado sobre Canvas 2D. No necesita una imagen o un vídeo externo.
 
@@ -208,7 +209,7 @@ Son convenciones de ubicación para tus archivos; esos materiales siguen pendien
 2. Asigna un `slug` único y documenta sus capacidades y materiales confirmados. Mantén las URLs y evidencias ausentes en `null`.
 3. Utiliza `visual: "geometry"` si todavía no hay una visualización propia; el almacén de VisionOps es específico de ese proyecto.
 4. Guarda, valida el contenido y abre `/projects/` seguido de su `slug`. Su tarjeta se añade desde la misma lista.
-5. Reconstruye la versión de producción para incluir la nueva ruta: las fichas se generan estáticamente.
+5. Reconstruye la versión de producción para incluir la nueva ruta. Las fichas se generan estáticamente. Al añadir un segundo proyecto, revisa también la prueba de `tests/portfolio.spec.ts` que espera una sola tarjeta.
 
 ## 6. Configuración y carpetas generadas
 
