@@ -1,63 +1,72 @@
 # Dirección creativa
 
-**La primera pregunta que debe responder la portada es «¿quién es Lorena Elena Mohanu?»** La siguiente es «¿qué hace y cómo puedo conocer su trabajo?». La ciencia de datos, la inteligencia artificial, las matemáticas y la creatividad se entienden a través de su presentación y de lo que ha construido.
+La portada debe responder enseguida a dos preguntas. ¿Quién es Lorena Elena Mohanu? ¿Qué hace y dónde puedo ver su trabajo? La identidad presenta a una **ingeniera con una sensibilidad creativa extraordinaria**. El nombre, la especialización y el proyecto cuentan la parte profesional. La ilustración y el recorrido de la línea rosa aportan el gesto personal.
 
-Esta es la dirección aprobada para el rediseño. Consulta el [estado actual](../PROJECT_STATUS.md) para saber qué existe y el [sistema visual](design-system.md) para aplicar estos criterios.
+Lorena aprobó la dirección visual de Home el 27/12/2026, antes de la Fase 02. La [web actual](../PROJECT_STATUS.md) conserva la versión anterior. Consulta el [sistema visual](design-system.md) para colores e interacción y la [hoja de ruta](roadmap.md) para saber cuándo corresponde implementar cada parte.
 
-## Cómo leer las referencias
+## Referencias de Home
 
-| Original aportado por la propietaria             | Qué conservar                                                                                                                                                                |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Panel de diseño](../diseño_porfolio_ideal.png)  | Títulos en Instrument Serif con énfasis en cursiva, márgenes amplios, líneas finas, acentos rosas y equilibrio entre texto y arte. El panel **03 PROJECTS** guía la galería. |
-| [Lorena de día](../personaje_lorena_dia.png)     | Saludo de cuerpo entero, jersey crema y pantalón marrón.                                                                                                                     |
-| [Lorena de noche](../personaje_lorena_noche.png) | Mismo gesto, jersey rosa y pantalón azul oscuro.                                                                                                                             |
+| Referencia                                                              | Ancho de diseño | PNG         | Qué tomar de ella                                                                           |
+| ----------------------------------------------------------------------- | --------------: | ----------- | ------------------------------------------------------------------------------------------- |
+| [Midnight Desktop II](referencias/home/02-Midnight-Carrusel.png)        |         1600 px | 3200 × 4160 | Composición de escritorio, textos, curva y controles definitivos.                           |
+| [Midnight Tablet II](referencias/home/02-Midnight-Tablet-Carrusel.png)  |          820 px | 1640 × 3400 | Cabecera completa, presentación en paralelo y dos tarjetas asimétricas.                     |
+| [Midnight Mobile III](referencias/home/03-Midnight-Mobile-Carrusel.png) |          390 px | 1170 × 5100 | Lectura vertical, una tarjeta visible y controles en una fila.                              |
+| [Sand VII](referencias/home/07-Sand.png)                                |         1600 px | 3200 × 4000 | Color, vestuario, sombras y acabado del tema claro. Es anterior a la revisión del carrusel. |
 
-Las decisiones que siguen prevalecen sobre la lámina. El retrato de About, las cifras, las categorías, las herramientas y el supuesto vídeo del almacén son ejemplos gráficos. Solo se publican datos confirmados en [portfolio.ts](../src/content/portfolio.ts) y materiales auténticos.
+**Cómo leer Sand.** En todos los tamaños se aplica la composición Midnight correspondiente con la paleta e ilustraciones Sand. En el PNG claro aún aparece «Recent projects» y hay flechas enfrentadas. Prevalecen «Selected projects», las flechas diagonales de las fichas y los controles inferiores de Midnight. No hay PNG independientes de Sand móvil, tablet o escritorio con los nuevos controles.
 
-## Composición y tono aprobados
+Son láminas estáticas. El contenido real determina el [número de tarjetas y los controles](design-system.md#selección-de-proyectos-en-home). La segunda tarjeta, «Wave study», el estudio «Orbit study» y el ejemplo «01 / 04» sirven para explorar el diseño. VisionOps es el único proyecto real. El [almacén conceptual](referencias/home/recursos/almacen.png) siempre lleva el texto «Illustration · not project output» hasta disponer de evidencia auténtica.
 
-El tono es personal, cercano y profesional. La composición editorial y minimalista combina texto breve, espacios libres y detalles artísticos con una función clara. La elegancia se apoya en la jerarquía, el contraste y la repetición discreta de formas. Reservar la mayor densidad de tarjetas para Projects.
+## Textos y recorrido de Home
 
-El visitante elige **noche o día** en la cabecera. La paleta acompaña toda la visita y se recuerda al volver. Al desplazarse o abrir otra página se conserva el tema elegido. Separar secciones con espacio, títulos o líneas finas.
+| Elemento             | Texto público                                                                                        | Tratamiento                                                                                              |
+| -------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Saludo               | Hello, I’m                                                                                           | Asterisco geométrico rosa a la izquierda.                                                                |
+| Título principal     | Lorena Elena _Mohanu._                                                                               | Dos líneas con el salto después de Elena. El apellido y su punto en cursiva rosa.                        |
+| Especialización      | Data Science, AI & Data Engineering                                                                  | Una línea en escritorio amplio y dos en tablet y móvil, con el salto tras «&».                           |
+| Descripción          | I explore data science and artificial intelligence through mathematics, code and creativity.         | Color secundario uniforme, sin resaltar palabras.                                                        |
+| Acciones             | Explore my work ↗ · About me →                                                                       | Juntas. Se propone ir a la selección de Home y a About Me respectivamente. Confirmar los destinos en 03. |
+| Selección editorial  | Selected _projects_ · View projects ↗                                                                | «Selected» en regular, «projects» en cursiva rosa. El enlace lleva a la galería. Sin subtítulo.          |
+| Tarjeta de VisionOps | Computer Vision · VisionOps · Detecting people in industrial footage and generating annotated video. | Python, YOLO y OpenCV. Abrir la ficha con toda la tarjeta, incluida ↗.                                   |
+| Cierre               | Let’s _talk._ · Contact me ↗                                                                         | «talk.» en cursiva rosa. Botón de contorno a Contact.                                                    |
+| Pie                  | L. · Lorena Elena Mohanu · Back to top ↑                                                             | Firma y retorno al inicio de la página en curso.                                                         |
 
-### Hero
+La selección recoge los proyectos que Lorena quiera destacar, con independencia de la fecha. La presentación ya resume su perfil. Mantener el recorrido breve, desde el Hero hasta los proyectos y el contacto, con desplazamiento natural y sin forzar alturas de pantalla.
 
-El Hero es la presentación al comienzo de Home. En escritorio se lee en tres zonas.
+## Composición y curva
 
-| Izquierda                                                                                                     | Centro                                                                                             | Derecha                                                                                  |
-| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Saludo corto, **Lorena Elena Mohanu** con la máxima jerarquía, énfasis en cursiva o rosa y acceso a About Me. | Lorena saludando de cuerpo entero sobre fondo limpio, sombra inferior sutil y muy poca decoración. | Especialización profesional, presentación breve, eslogan secundario y acceso a Projects. |
+- **Escritorio.** Saludo, nombre y especialización a la izquierda. Lorena sentada de cuerpo entero a la derecha. La línea rosa subraya el nombre, baja bajo la palma, sirve de asiento y toca el índice. Rodea la figura, pasa detrás de las piernas y acaba en un punto sólido a la derecha del título de proyectos. Conservar los dos puntos intermedios.
+- **Tablet.** Mantener nombre y personaje en paralelo. Adaptar el recorrido de la línea a la especialización en dos líneas y dejar libres el texto y las acciones. La cabecera completa sigue visible en la referencia de 820 px.
+- **Móvil.** Centrar saludo y nombre sobre la figura. La línea nace bajo el punto del apellido, lo subraya de derecha a izquierda, gira de forma continua por el lado izquierdo y llega al asiento. Rodea las piernas y baja por el margen izquierdo hasta el punto previo a «Selected projects». Tras la figura se leen la especialización, la descripción y las dos acciones.
+- **Cierre común.** Conjunto centrado. Lorena de medio cuerpo a la izquierda, apoyada sobre la línea del pie, sujeta la esquina superior izquierda de «Contact me». En escritorio el botón mide unos 256 × 69 px. El cierre comparte la línea del pie y prescinde de una segunda curva.
 
-«Turning data into meaningful impact.» cede protagonismo al nombre. El visitante debe poder identificar a Lorena y encontrar ambos destinos aunque no haya animación. Para móvil se propone leer nombre, personaje, presentación y accesos en vertical. Validar proporciones y orden de teclado en la Fase 05.
+## Ilustraciones y conservación
 
-### Personaje y matemáticas
+| Tema     | Hero · 1122 × 1402                                                     | Cierre · 1254 × 1254                                                          | Vestuario                                 |
+| -------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------- |
+| Midnight | [Lorena sentada](referencias/home/recursos/midnight-i/lorena-hero.png) | [Lorena en contacto](referencias/home/recursos/midnight-i/lorena-contact.png) | Jersey rosa y pantalón azul oscuro.       |
+| Sand     | [Lorena sentada](referencias/home/recursos/sand-vii/lorena-hero.png)   | [Lorena en contacto](referencias/home/recursos/sand-vii/lorena-contact.png)   | Jersey crema y pantalón marrón chocolate. |
 
-Los originales muestran gafas, pelo ondulado, una mano levantada y los pies cruzados. Al cambiar de vestuario deben permanecer estables el rostro, la expresión, la postura y las proporciones. Los ojos permanecen estáticos en la primera versión. Preparar copias transparentes optimizadas con sombras por tema en 04, conservando intactos ambos PNG.
+Los cuatro PNG transparentes son los originales de trabajo para 04. Al cambiar de tema deben coincidir rostro, expresión, pelo, gafas, accesorios dorados, postura, manos, calzado claro y apoyos. Mantener los ojos estáticos. Preparar copias optimizadas y comprobar sus contornos y sombras antes de incorporarlas a la web.
 
-El nudo matemático actual deja el Hero en 05. En 07, **Education** lo recupera para relacionar la formación de Lorena con la exploración visual de las matemáticas. Conservar su geometría, pausa y optimizaciones según la [arquitectura](architecture.md#arte-y-recursos). El texto debe entenderse con la figura detenida.
+Las cuatro láminas y los cinco recursos de [referencias de Home](referencias/home/) se copiaron de `out/laminas-03/` respetando sus nombres y subcarpetas. Esta carpeta de documentación permite revisar el diseño sin depender de `out/`, que Git ignora. Conservar los archivos fuente. El HTML de las exploraciones y 02B son estudios anteriores. Las nuevas exploraciones autorizadas se harán solo en Midnight, reutilizando ilustraciones, fuentes locales, HTML/CSS, SVG y Chrome con Playwright. Si Lorena pide una imagen, entregar un único PNG nuevo.
 
-## Recorrido previsto
+Conservar también el [panel original](../diseño_porfolio_ideal.png) y los personajes de [día](../personaje_lorena_dia.png) y [noche](../personaje_lorena_noche.png) de la raíz. El panel **03 PROJECTS** sigue orientando la galería. El retrato de About, las cifras, las categorías y los ejemplos del panel no acreditan experiencia ni resultados.
 
-| Página                     | Qué debe poder hacer la persona que visita la web                                                                                                                                                     |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Home · `/`                 | Identificar a Lorena, leer un resumen, descubrir proyectos destacados y encontrar la invitación a contactar y el pie. Orientativamente dos o tres pantallas de ordenador, con desplazamiento natural. |
-| About Me · `/about`        | Conocer su historia en **Who I am**, su formación en **Education**, sus herramientas en **Skills & Tools** y sus intereses reales en **Beyond Data** cuando los aporte.                               |
-| Projects · `/projects`     | Explorar tarjetas asimétricas tipo Bento Grid, con un proyecto destacado. Una sola tarjeta de VisionOps debe sentirse completa por sí misma.                                                          |
-| Ficha · `/projects/[slug]` | Entender problema, enfoque, alcance y evidencia. Profundizar solo donde haya información útil, con desplegables cuando faciliten la lectura. Volver a la galería.                                     |
-| Contact · `/contact`       | Elegir un canal confirmado o descargar el CV si está disponible. Con el correo basta para ofrecer una acción útil.                                                                                    |
-| 404 y errores              | Entender qué ocurrió y poder volver al inicio, navegar a otro módulo o reintentar cuando proceda.                                                                                                     |
+## Resto del porfolio
 
-Las páginas internas se abren en la misma pestaña. La cabecera orienta y el pie permite volver arriba en la página actual. Evitar el desplazamiento forzado. El movimiento debe explicar un cambio, como el de vestuario, o confirmar una acción. Con movimiento reducido, mostrar directamente el resultado.
+Todas las páginas internas abren en la misma pestaña. La cabecera orienta y el pie permite volver arriba sin salir de la página.
 
-## Pendiente de validar
+| Destino                    | Qué debe poder hacer el visitante                                                                                                                       |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| About Me · `/about`        | Conocer su historia en **Who I am**, su formación en **Education**, sus herramientas en **Skills & Tools** y sus intereses reales en **Beyond Data**.   |
+| Projects · `/projects`     | Explorar una galería asimétrica de tarjetas tipo Bento Grid. Debe funcionar con una sola pieza. Sigue abierta la convivencia de proyectos y categorías. |
+| Ficha · `/projects/[slug]` | Entender problema, enfoque, alcance y evidencia. Profundizar solo donde haya información útil y volver a la galería.                                    |
+| Contact · `/contact`       | Elegir un canal confirmado o descargar el CV si está disponible. Con el correo basta para ofrecer una acción útil.                                      |
+| 404 y errores              | Entender qué ocurrió y poder volver al inicio, navegar a otro módulo o reintentar cuando proceda.                                                       |
 
-- Noche como valor inicial propuesto, colores secundarios y contraste de cada estado.
-- Proporciones del Hero y orden móvil con el nombre completo y las ilustraciones reales.
-- Si las tarjetas de proyectos convivirán con tarjetas de categorías. Hasta decidirlo, trabajar con los proyectos reales.
-- Textos definitivos en inglés e intereses que Lorena quiera compartir.
+El nudo matemático actual sale del Hero en 05 y se conserva para Education en 07 con su [geometría, pausa y optimizaciones](architecture.md#arte-y-recursos). El texto debe entenderse con la figura detenida.
 
 ## Ideas futuras sin autorización de implementación
 
-Seguimiento del puntero con los ojos, parpadeos naturales, microinteracciones adicionales, transiciones creativas entre páginas y nuevas interacciones matemáticas. Posibles escenas de Lorena con café en About Me, libros en Education, ordenador en Projects, despidiéndose en Contact y con lupa en la 404.
-
-**Evitar** frases genéricas repetidas, párrafos que duplican una ficha, métricas de relleno, estética de plantilla tecnológica, tarjetas para cada fragmento de texto, decoración sin función y animaciones que compitan por la atención.
+Seguimiento del puntero con los ojos, parpadeos naturales, microinteracciones adicionales, Creative Lab y experiencias matemáticas. Posibles escenas de Lorena con café en About Me, libros en Education, ordenador en Projects, despidiéndose en Contact y con lupa en la 404. Evaluar cada idea por separado.

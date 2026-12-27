@@ -32,7 +32,7 @@ Las páginas y el layout son componentes de servidor. Preparan el contenido y lo
 - [GenerativeField](../src/components/art/generative-field.tsx) proyecta un nudo paramétrico tridimensional sobre Canvas 2D. La variante `hero` responde al puntero y permite pausar o reanudar. `contact` es estática. Se limitan los dibujos a 30 por segundo y la densidad de píxeles a 1,5, con menos curvas y muestras en superficies pequeñas.
 - Conservar el bucle mediante `requestAnimationFrame` y referencias, sin actualizar estado React por fotograma. Respetar pausa manual y movimiento reducido. Detener la animación fuera de pantalla y en pestañas ocultas. Al desmontar, cancelar fotogramas, desconectar observadores de tamaño y visibilidad y retirar escuchas. Verificarlo también al cambiar de ruta o tema.
 - [PortraitStudy](../src/components/art/portrait-study.tsx) muestra un marcador geométrico mientras falte foto. [VisionScene](../src/components/art/vision-scene.tsx) dibuja el almacén SVG con aviso de ilustración. Un vídeo real necesita archivo y pista en inglés, como explica el [manual](../documentacion.md).
-- Las tres [referencias originales](design-vision.md#cómo-leer-las-referencias) se guardan en la raíz y siguen fuera de la interfaz. `public/` aún no existe. Se prevé guardar allí derivados optimizados, conservando originales y distinguiendo ilustración, retrato y evidencia. Las fuentes se sirven localmente desde Fontsource.
+- Los tres originales de la raíz y las [referencias de Home](design-vision.md#referencias-de-home) quedan fuera de la interfaz. `public/` aún no existe. En 04 se prepararán derivados optimizados de los cuatro PNG transparentes, manteniendo los originales intactos. Las fuentes tipográficas se sirven localmente desde Fontsource.
 
 ## Arquitectura objetivo
 
@@ -40,7 +40,7 @@ La navegación multipágina está aprobada. Los archivos marcados como nuevos so
 
 | Destino            | Archivo bajo `src/app/`                  | Responsabilidad                                                                                                  |
 | ------------------ | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `/`                | `page.tsx` existente                     | Hero con Lorena, resumen, selección de proyectos, invitación a contactar y pie.                                  |
+| `/`                | `page.tsx` existente                     | Hero con Lorena y presentación breve, selección editorial, invitación a contactar y pie.                         |
 | `/about`           | `about/page.tsx` nuevo                   | Who I am, Education con arte matemático, Skills & Tools y Beyond Data.                                           |
 | `/projects`        | `projects/page.tsx` nuevo                | Galería de tarjetas a partir de `projects`. Reutilizar la tarjeta en la selección de Home.                       |
 | `/projects/[slug]` | `projects/[slug]/page.tsx` existente     | Ficha adaptable y retorno a Projects. Derivar el índice de los apartados presentes para evitar anclas huérfanas. |
@@ -50,7 +50,7 @@ La navegación multipágina está aprobada. Los archivos marcados como nuevos so
 ### Migración de la navegación
 
 1. En 03 crear los destinos con contenido existente reutilizable antes de apuntar a ellos. Conservar durante la transición las secciones necesarias de Home hasta disponer de su reemplazo. Compartir cabecera y pie sin duplicarlos si pasan al layout.
-2. Cambiar `navigation` y sus consumidores juntos. Usar enlaces internos en la misma pestaña, preferentemente `Link` entre páginas. Derivar la ubicación activa de la ruta. Una ficha pertenece a Projects y una 404 debe evitar selecciones falsas.
+2. Cambiar `navigation` y sus consumidores juntos. La cabecera completa mantiene Home, About, Projects y Contact. Skills pasa a About Me. Aplicar el [comportamiento de cabecera y menú](design-system.md#cabecera-y-navegación). Usar enlaces internos en la misma pestaña, preferentemente `Link` entre páginas. Derivar la ubicación activa de la ruta. Una ficha pertenece a Projects y una 404 debe evitar selecciones falsas.
 3. Revisar logotipo, menú, botones, enlaces de texto, pie, «Back to projects» y «Start a conversation». Mantener el salto al contenido y el índice interno de ficha. Comprobar avance, retroceso, recarga y entrada directa.
 4. Antes de retirar identificadores de Home, decidir el tratamiento de marcadores antiguos. El fragmento se interpreta en el navegador. Si se requiere compatibilidad, probarla desde una URL guardada.
 
@@ -61,9 +61,27 @@ La navegación multipágina está aprobada. Los archivos marcados como nuevos so
 | `/#projects`           | `/projects` → ficha real → `/projects`.                                               |
 | `/#contact`            | `/contact`.                                                                           |
 
+La navegación principal «Projects» y el enlace «View projects» llevan a `/projects`. La sección de Home y la galería tienen funciones distintas. Al migrar los enlaces, confirmar en 03 si «Explore my work» apunta a la selección dentro de Home y «About me» a `/about`. No convertir automáticamente todos los `#projects` al mismo destino. «Let’s talk» y «Contact me» llevan a `/contact`.
+
+### Composición de Home por fases
+
+- **03 · Cabecera.** Mantener el selector accesible al compactar la cabecera y al cerrar el menú móvil. Reservar espacio para los destinos de las anclas y el foco. La cabecera se adapta al espacio disponible sin mover horizontalmente los cuatro enlaces durante el desplazamiento.
+- **04 · Recursos.** Usar los [dos pares de ilustraciones](design-vision.md#ilustraciones-y-conservación) con una caja de igual tamaño para cada postura en ambos temas. Verificar por superposición los apoyos y la transparencia. El almacén conceptual es un recurso independiente. Las láminas completas son referencias de revisión y quedan fuera de la página servida.
+- **05–06 · Línea compartida.** La portada y el encabezado de proyectos comparten la trayectoria. Prever en 05 el punto de llegada que cerrará 06. Se propone un contenedor común con SVG decorativo independiente, sin capturar el puntero. Mantener texto y enlaces como elementos semánticos y la figura en su propia capa. Verificar los contactos de la curva al cargar las fuentes, cambiar de tema y redimensionar.
+- **06 · Cierre.** Ajustar la ilustración a la esquina del enlace «Contact me» y a la línea del pie sin bloquear el enlace. El resto de páginas puede reutilizar la firma y «Back to top» sin duplicar la invitación.
+- **07 · Education.** Reutilizar el nudo retirado del Hero y trasladar allí las pruebas de pausa, movimiento reducido, visibilidad y desmontaje.
+
+### Datos e interacción de los proyectos
+
+La fuente sigue siendo [portfolio.ts](../src/content/portfolio.ts). Se propone ordenar la selección de Home mediante referencias a proyectos existentes, por ejemplo una lista de slugs únicos. La galería y las fichas mantienen el catálogo completo. Evitar duplicar títulos, tecnologías y enlaces. Si cambian el rol o el resumen, revisar todos sus consumidores, incluidos los metadatos. La especialización y el resumen de VisionOps de las láminas aún difieren de los datos.
+
+En 06 aplicar la [matriz de tarjetas visibles](design-system.md#selección-de-proyectos-en-home) al número de proyectos seleccionados y al ancho útil. Con VisionOps basta un enlace a `/projects/visionops`. Separar los controles del carrusel de los enlaces de las tarjetas. Conservar el acceso a la galería aunque quede una sola tarjeta.
+
+Como propuesta, preparar los datos y las tarjetas en el servidor y limitar la interacción del navegador a los casos con proyectos ocultos. Distinguir posición principal, tiempo restante, pausa explícita y suspensión temporal. Usar un único reloj para barra y avance. Al cambiar de ancho, recalcular la capacidad, conservar el proyecto activo cuando sea posible y evitar enlaces duplicados o foco perdido. Desconectar temporizadores, observadores y escuchas al desmontar. El [comportamiento aprobado](design-system.md#tiempo-pausa-y-reanudación) guía las pruebas.
+
 ### Gestión del tema
 
-Está aprobado que el **selector de la cabecera** conserve la elección en todas las rutas y visitas. Como **propuesta técnica**, aplicar el tema en la raíz y compartir variables CSS por función entre interfaz y SVG. Leer los colores necesarios al dibujar Canvas, incluso si está pausado, sin reiniciar la animación. Revisar también el color del navegador.
+La primera visita empieza en **Midnight**. Conservar la elección entre Midnight y Sand en todas las rutas y visitas según la [paleta aprobada](design-system.md#temas-globales-aprobados). Como **propuesta técnica**, aplicar el tema en la raíz y compartir variables CSS por función entre interfaz y SVG. Leer los colores necesarios al dibujar Canvas, incluso si está pausado, sin reiniciar la animación. Revisar también el color del navegador.
 
 Evaluar almacenamiento local en 02. Mantener la lectura del navegador aislada del servidor. Probar primera visita, recarga, retorno, preferencia no disponible y cambio con movimiento reducido. Evitar destellos del tema equivocado y discrepancias al activar React sobre el HTML inicial (hidratación). Preservar el prerenderizado cuando sea posible. No se ha elegido una biblioteca nueva.
 
@@ -85,6 +103,8 @@ En 03 incorporar las páginas nuevas al mapa y revisar títulos y canónicas por
 | Hero, Home y About (05–07) | Las pruebas esperan el eslogan como título, dos Canvas en Home y controles dentro de `.hero-art`. Adaptarlas al nombre, orden de lectura y destino real del arte. Mantener las comprobaciones de fotogramas, pausa y reanudación al trasladarlo. |
 | Galería y ficha (08–09)    | Evitar depender de una tarjeta o nueve apartados fijos al generalizar. Probar con datos reales, recursos ausentes, índice accesible, slug inexistente y metadatos de ficha.                                                                      |
 | Contact y cierre (10–11)   | Confirmar enlaces activos según los datos y navegación de recuperación. Un sitemap vacío puede superar la prueba actual. Verificar su contenido.                                                                                                 |
+
+Para el carrusel de 06, comprobar los casos con uno, dos, tres y hasta diez proyectos mediante datos de prueba aislados. Verificar tanto los extremos de la secuencia como las pausas, la barra y el cambio de capacidad. Mantener las muestras fuera del catálogo, el sitemap y las fichas públicas.
 
 Las capturas y axe fuerzan visibles elementos con `data-reveal`. Revisar además el desplazamiento natural. Seguir el [protocolo](roadmap.md#comprobaciones-de-implementación) para anchos, teclado y pruebas de producción.
 

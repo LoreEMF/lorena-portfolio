@@ -1,12 +1,12 @@
 # Estado de lorena-portfolio
 
-**25/12/2026 · Fase 01B completada con observaciones, pendiente de revisión por Lorena y coordinación.**
+**27/12/2026 · Fase 01B aprobada con observaciones. Dirección visual de Home aprobada. Fase 02 sin iniciar.**
 
-Porfolio personal de **Lorena Elena Mohanu**, en inglés, sobre ciencia de datos, inteligencia artificial y creatividad. Lorena aprobó la Fase 01. El mantenimiento de 01B conserva la aplicación, las pruebas y los originales.
+Lorena Elena Mohanu ha aprobado las [referencias de Home](docs/design-vision.md#referencias-de-home) y el [comportamiento del carrusel](docs/design-system.md#selección-de-proyectos-en-home). La web en inglés conserva la versión previa al rediseño. Las láminas describen el objetivo para las próximas fases.
 
-**Siguiente paso recomendado** · Revisar el [resultado de 01B](docs/verification.md#fase-01b) y sus cambios locales. Tras la aprobación de Lorena, iniciar [02 · Sistema de diseño y temas](docs/roadmap.md#fase-02-sistema-de-diseño-y-temas) solo con un encargo nuevo.
+**Punto de reanudación.** Revisar con Lorena esta consolidación documental y las referencias conservadas en [docs/referencias/home](docs/referencias/home/). El siguiente encargo será preparar el Prompt 04 para [02 · Sistema de diseño y temas](docs/roadmap.md#fase-02-sistema-de-diseño-y-temas). Preparar el prompt y ejecutar la fase son pasos separados.
 
-**Referencia de trabajo** · Lorena guardó los nueve documentos de 01 en `7525152` y creó `redesign`. Al iniciar 01B el árbol estaba limpio y `redesign`, `main`, `origin/redesign` y `origin/main` apuntaban a ese commit según las referencias locales. Los cambios de 01B se dejan en `redesign` sin commit. La referencia histórica de la auditoría 00 sigue siendo `9947390`.
+**Última referencia local comprobada.** La auditoría 00 corresponde a `9947390` y la documentación de 01 a `7525152`. El mantenimiento 01B quedó guardado en `f068429`. Al iniciar esta revisión, el árbol estaba limpio. `redesign` y `origin/redesign` apuntaban a `f068429`, y `main` y `origin/main` a `7525152`. Son referencias locales.
 
 ## Inicio rápido para otro chat
 
@@ -16,12 +16,12 @@ Porfolio personal de **Lorena Elena Mohanu**, en inglés, sobre ciencia de datos
 
 ## Qué existe y qué se ha aprobado
 
-| Área           | Implementada en `9947390`                                                                                                       | Rediseño pendiente                                                                                                                         |
+| Área           | Aplicación en `f068429`                                                                                                         | Rediseño pendiente                                                                                                                         |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | Navegación     | Home, About, Selected Work, Skills y Contact son secciones de `/`. Hay una ficha, `/projects/visionops`, además de 404 y error. | `/about` con Education, Skills & Tools y Beyond Data, `/projects` y `/contact`. Conservar fichas y navegación interna en la misma pestaña. |
-| Portada y arte | El eslogan es el título. Canvas animado en el Hero y estático en contacto. Retrato geométrico provisional en About.             | Nombre y personaje de cuerpo entero en el Hero. Llevar el nudo matemático a Education.                                                     |
-| Diseño         | Fondos claros y oscuros según la sección. Fuentes locales. Los tres PNG originales están versionados.                           | Temas globales persistentes noche y día. Preparar copias optimizadas del personaje para cada vestuario.                                    |
-| Proyectos      | Una tarjeta de VisionOps y una plantilla de nueve apartados. El almacén es una ilustración identificada.                        | Galería de tarjetas asimétrica y fichas adaptadas a la evidencia disponible.                                                               |
+| Portada y arte | El eslogan es el título. Canvas animado en el Hero y estático en contacto. Retrato geométrico provisional en About.             | Nombre como título y Lorena sentada sobre la curva que llega a Selected projects. Trasladar el nudo a Education.                           |
+| Diseño         | Fondos claros y oscuros según la sección. Fuentes locales. Los tres PNG originales están versionados.                           | Midnight inicial y Sand persistentes. Optimizar los cuatro recursos aprobados del Hero y el cierre en 04.                                  |
+| Proyectos      | Una tarjeta de VisionOps y una plantilla de nueve apartados. El almacén es una ilustración identificada.                        | Selección editorial en Home con carrusel solo si hay proyectos ocultos. Galería independiente y fichas según evidencias.                   |
 
 **VisionOps** procesa vídeo, detecta personas, genera vídeo anotado y permite ajustar el umbral de confianza. El seguimiento de múltiples objetos y el análisis de eventos están planificados. La web documenta el proyecto. El vídeo real y las métricas siguen pendientes.
 
@@ -29,22 +29,22 @@ Porfolio personal de **Lorena Elena Mohanu**, en inglés, sobre ciencia de datos
 
 La tabla es la referencia de avance. Los enlaces llevan al alcance y los criterios de aceptación.
 
-| Fase   | Trabajo                                                                                                       | Estado                                                |
-| ------ | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| 00     | [Auditoría técnica inicial](docs/roadmap.md#fase-00-auditoría-técnica-inicial)                                | Completada con observaciones                          |
-| 01     | [Documentación y dirección](docs/roadmap.md#fase-01-documentación-y-dirección-del-proyecto)                   | Completada y aprobada por Lorena                      |
-| 01B    | [Mantenimiento técnico](docs/roadmap.md#fase-01b-mantenimiento-técnico)                                       | **Completada con observaciones** · revisión pendiente |
-| 02     | [Sistema de diseño y temas](docs/roadmap.md#fase-02-sistema-de-diseño-y-temas)                                | Pendiente                                             |
-| 03     | [Arquitectura multipágina y navegación](docs/roadmap.md#fase-03-arquitectura-multipágina-y-navegación)        | Pendiente                                             |
-| 04     | [Ilustraciones de Lorena](docs/roadmap.md#fase-04-preparación-de-ilustraciones-de-lorena)                     | Pendiente                                             |
-| 05     | [Hero](docs/roadmap.md#fase-05-hero)                                                                          | Pendiente                                             |
-| 06     | [Home completa](docs/roadmap.md#fase-06-home-completa)                                                        | Pendiente                                             |
-| 07     | [About Me, Education, Skills y Beyond Data](docs/roadmap.md#fase-07-about-me-education-skills-y-beyond-data)  | Pendiente                                             |
-| 08     | [Galería de proyectos](docs/roadmap.md#fase-08-galería-de-proyectos)                                          | Pendiente                                             |
-| 09     | [Fichas individuales](docs/roadmap.md#fase-09-fichas-individuales-de-proyectos)                               | Pendiente                                             |
-| 10     | [Contact y páginas auxiliares](docs/roadmap.md#fase-10-contact-y-páginas-auxiliares)                          | Pendiente                                             |
-| 11     | [Auditoría visual, código y preparación final](docs/roadmap.md#fase-11-revisión-integral-y-preparación-final) | Pendiente                                             |
-| Futura | [Mejoras creativas](docs/roadmap.md#fase-futura-mejoras-creativas-opcionales)                                 | Opcionales, sin autorización                          |
+| Fase   | Trabajo                                                                                                       | Estado                                     |
+| ------ | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| 00     | [Auditoría técnica inicial](docs/roadmap.md#fase-00-auditoría-técnica-inicial)                                | Completada con observaciones               |
+| 01     | [Documentación y dirección](docs/roadmap.md#fase-01-documentación-y-dirección-del-proyecto)                   | Completada y aprobada por Lorena           |
+| 01B    | [Mantenimiento técnico](docs/roadmap.md#fase-01b-mantenimiento-técnico)                                       | **Aprobada con observaciones** · `f068429` |
+| 02     | [Sistema de diseño y temas](docs/roadmap.md#fase-02-sistema-de-diseño-y-temas)                                | Pendiente                                  |
+| 03     | [Arquitectura multipágina y navegación](docs/roadmap.md#fase-03-arquitectura-multipágina-y-navegación)        | Pendiente                                  |
+| 04     | [Ilustraciones de Lorena](docs/roadmap.md#fase-04-preparación-de-ilustraciones-de-lorena)                     | Pendiente                                  |
+| 05     | [Hero](docs/roadmap.md#fase-05-hero)                                                                          | Pendiente                                  |
+| 06     | [Home completa](docs/roadmap.md#fase-06-home-completa)                                                        | Pendiente                                  |
+| 07     | [About Me, Education, Skills y Beyond Data](docs/roadmap.md#fase-07-about-me-education-skills-y-beyond-data)  | Pendiente                                  |
+| 08     | [Galería de proyectos](docs/roadmap.md#fase-08-galería-de-proyectos)                                          | Pendiente                                  |
+| 09     | [Fichas individuales](docs/roadmap.md#fase-09-fichas-individuales-de-proyectos)                               | Pendiente                                  |
+| 10     | [Contact y páginas auxiliares](docs/roadmap.md#fase-10-contact-y-páginas-auxiliares)                          | Pendiente                                  |
+| 11     | [Auditoría visual, código y preparación final](docs/roadmap.md#fase-11-revisión-integral-y-preparación-final) | Pendiente                                  |
+| Futura | [Mejoras creativas](docs/roadmap.md#fase-futura-mejoras-creativas-opcionales)                                 | Opcionales, sin autorización               |
 
 ## Entorno de desarrollo
 
@@ -54,6 +54,7 @@ Las 18 dependencias directas coinciden entre manifiesto, [lockfile](package-lock
 
 ## Últimas verificaciones
 
+- **27/12/2026 · [Consolidación de Home](docs/verification.md#consolidación-de-home).** Revisión documental y de nueve PNG. Las pruebas de la aplicación siguen siendo las de 01B.
 - **25/12/2026 · [Fase 01B](docs/verification.md#fase-01b).** PowerShell nuevo e instalación aislada con `npm ci` verificados. Los avisos de desarrollo bajaron de nueve a cero y producción se mantuvo en cero. Lint, tipos, contenido, compilación, 21/21 pruebas con axe y formato aprobados. Sin regresiones observadas a 1440, 768 y 390 px.
 - **25/12/2026 · Fase 01, revisión local.** Se contrastaron Git, versiones, código, guías, originales y evidencias guardadas. Enlaces, rutas, formato de los nueve Markdown, bloques de Next.js y `git diff --check` verificados. Alcance exclusivamente documental.
 - **25/12/2026 · [Fase 00, informe histórico](docs/verification.md#fase-00).** Lint, tipos, contenido, formato y compilación aprobados. Pasaron las 21 pruebas Playwright. Nueve avisos de desarrollo, uno crítico, y cero con `--omit=dev`. No se repitieron estos controles de aplicación en 01.
@@ -73,7 +74,9 @@ Seguimiento técnico de 01B e incidencias heredadas de 00. Se mantienen abiertas
 
 ## Decisiones abiertas
 
-En 02 se decidirá si noche será el tema inicial. Quedan por validar proporciones del Hero y tonos secundarios y por decidir si la galería combinará proyectos con categorías. Antes de publicar hará falta la URL pública real.
+- En 03 confirmar los destinos de «Explore my work» y «About me» y cómo tratar las anclas antiguas.
+- En 05–06 validar los cambios de composición con contenido real, especialmente entre 430 y 600 px y alrededor de 760 px. Revisar la tarjeta panorámica de VisionOps como única selección.
+- En 08 decidir si la galería combinará categorías y proyectos. Antes de publicar hará falta la URL pública real.
 
 ## Contenido por completar
 
@@ -88,5 +91,6 @@ La fuente editable es [src/content/portfolio.ts](src/content/portfolio.ts). El n
 - 25/12/2026 · 00 dejó una referencia técnica y observaciones distribuidas entre las fases siguientes.
 - 25/12/2026 · 01 reunió las decisiones y la planificación sin cambiar la aplicación.
 - 25/12/2026 · 01B estabilizó Node, corrigió avisos de desarrollo y revisó exclusiones y CI en `redesign`.
+- 27/12/2026 · Lorena aprobó Home en escritorio, tablet y móvil. Se conservaron las referencias y se sincronizaron las guías previas a 02.
 
 Al cerrar una fase con permiso documental, actualizar fecha y objetivo, fila de estado, implementación real, última referencia comprobada, verificaciones y pendientes. Añadir una línea de avance y señalar el siguiente paso. Reservar el detalle histórico para [verificaciones](docs/verification.md).

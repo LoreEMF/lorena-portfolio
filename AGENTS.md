@@ -2,20 +2,20 @@
 
 1. Lee [estado](PROJECT_STATUS.md) y [protocolo y fase](docs/roadmap.md). Según la tarea, consulta [visión](docs/design-vision.md), [sistema visual](docs/design-system.md), [arquitectura](docs/architecture.md) y [verificaciones](docs/verification.md).
 2. Examina los archivos afectados, `git status` y las [skills locales](.agents/skills/). Antes de escribir código, lee la guía pertinente de Next.js instalada.
-3. Limítate al encargo de esta conversación. Conserva el trabajo ajeno. La planificación no autoriza ejecutar fases, crear ramas, hacer commits o push, crear repositorios remotos, publicar ni modificar servicios externos. Estas acciones requieren autorización expresa.
+3. Limítate al encargo de esta conversación. Conserva el trabajo ajeno. Se trabaja una fase y un prompt cada vez. La dirección creativa y la revisión son de solo lectura salvo encargo expreso. Lorena aprueba cada fase y se encarga del commit. Ejecutar fases, crear ramas, hacer commits o push, crear repositorios remotos, publicar o modificar servicios externos requiere autorización expresa.
 
 ## Aplicación y contenido
 
 - Conserva Next.js App Router, React, TypeScript estricto, Tailwind, CSS y compatibilidad con Vercel. Sin backend propio ni base de datos salvo requisito nuevo.
 - Documentación en español y web en inglés. Centraliza datos personales y proyectos en `src/content/portfolio.ts`. Nunca inventes experiencia, formación, habilidades, proyectos, imágenes de Lorena, tecnologías, métricas, resultados o enlaces. Usa pendientes editables y `null` para URLs ausentes, nunca `#` ni dominios de ejemplo.
-- Reutiliza datos y apartados pertinentes a cada proyecto. VisionOps detecta personas, procesa vídeo, genera vídeo anotado y permite ajustar el umbral de confianza. Seguimiento y análisis de eventos siguen previstos. Conserva el rótulo de ilustración del almacén hasta contar con evidencia real. Ninguna decoración sirve como demo.
+- Reutiliza datos y apartados pertinentes a cada proyecto. VisionOps detecta personas, procesa vídeo, genera vídeo anotado y permite ajustar el umbral de confianza. Seguimiento y análisis de eventos siguen previstos. Mantén el rótulo exacto «Illustration · not project output» sobre el almacén conceptual. Ninguna decoración sirve como demo.
 - Fuentes locales. Prioriza recursos optimizados en `public/` cuando se incorporen. Los vídeos requieren archivos reales y subtítulos o descripción visual.
 
 ## Rediseño aprobado para sus respectivas fases
 
-- Usa `diseño_porfolio_ideal.png` como referencia. Prevalecen las decisiones de [visión](docs/design-vision.md). Temas globales persistentes noche y día, sin alternar fondos por sección. Instrument Serif, Manrope, JetBrains Mono y rosa contenido.
-- Preserva los originales. Centra a Lorena de cuerpo entero en el Hero con su nombre como título. Retira allí el arte matemático en 05 y reutilízalo en Education de About Me en 07.
-- Páginas internas en la misma pestaña. Home, About Me, Projects con galería de tarjetas, fichas reutilizables y Contact. Admite un único proyecto real.
+- Para Home sigue la [visión y las láminas vigentes](docs/design-vision.md#referencias-de-home) y el [sistema visual](docs/design-system.md). Primera visita en Midnight. La elección entre Midnight y Sand persiste en toda la web. Fondo uniforme por tema, Instrument Serif, Manrope y JetBrains Mono locales.
+- Conserva los originales y reutiliza las cuatro ilustraciones aprobadas. En escritorio y tablet, nombre a la izquierda y Lorena sentada a la derecha sobre la curva rosa. En móvil, nombre y figura centrados en vertical. La curva llega a «Selected projects». En 05 retira el nudo matemático del Hero y consérvalo para Education de About Me en 07.
+- Páginas internas en la misma pestaña. Home, About Me, Projects con galería de tarjetas, fichas reutilizables y Contact. El panel 03 PROJECTS de `diseño_porfolio_ideal.png` orienta la galería. En Home aplica las [reglas de selección y carrusel](docs/design-system.md#selección-de-proyectos-en-home). Hoy solo existe VisionOps. Una tarjeta estática basta. Las muestras gráficas y el contador de las láminas no son datos.
 - Mantén encabezados semánticos, contraste, teclado, foco visible, menú móvil y movimiento reducido. Canvas con pausa, sin animación fuera de pantalla o en pestañas ocultas, densidad limitada, limpieza al desmontar y sin actualizar estado React por fotograma.
 
 ## Verificación

@@ -4,7 +4,7 @@ Porfolio personal de Lorena Elena Mohanu sobre ciencia de datos, inteligencia ar
 
 **Hoy** se navega por anclas entre Home, About, Selected Work, Skills y Contact en `/`. VisionOps tiene su propia ficha en `/projects/visionops`. La portada muestra el eslogan y arte generativo. Los fondos dependen de la sección.
 
-**El rediseño previsto** dará prioridad al nombre y al personaje de Lorena, con temas globales persistentes y páginas para About Me, Projects y Contact. La figura matemática pasará a Education y Projects conservará una galería de tarjetas.
+**Home tiene un [diseño aprobado](docs/design-vision.md#referencias-de-home) pendiente de implementación.** El nombre y Lorena sentada sobre una curva rosa encabezan la presentación. La curva conduce a «Selected projects». Con VisionOps como única selección habrá una tarjeta estática. La web empezará en Midnight y recordará el tema elegido. About Me, Projects y Contact tendrán páginas propias. El nudo matemático pasará a Education.
 
 ## Índice de documentación
 
@@ -63,7 +63,7 @@ El contenido personal y los proyectos se configuran en [src/content/portfolio.ts
 - `projects` recoge proyectos reales, capacidades implementadas y previstas, materiales, decisiones y enlaces.
 - `pendingContent` enumera la información que falta completar.
 
-Los valores `null` permiten omitir un dato o mostrar un aviso. El correo ya está activo. LinkedIn, GitHub y CV solo se convierten en enlaces cuando hay datos reales. El retrato provisional es un estudio geométrico. Las dos ilustraciones originales de Lorena están en la raíz y aún no se muestran en la web.
+Los valores `null` permiten omitir un dato o mostrar un aviso. El correo ya está activo. LinkedIn, GitHub y CV solo se convierten en enlaces cuando hay datos reales. El retrato provisional es un estudio geométrico. Los personajes de pie de la raíz se conservan como originales. Los [recursos aprobados de Hero y cierre](docs/design-vision.md#ilustraciones-y-conservación) están en la documentación y aún no se muestran en la web.
 
 `npm run check:content` valida enlaces externos HTTPS, slugs únicos, rutas de archivos, existencia de la pista de vídeo y duplicados literales entre funcionalidades implementadas y previstas. La veracidad de las afirmaciones requiere revisión editorial.
 
@@ -81,7 +81,7 @@ La ficha actual reúne nueve apartados de resumen, problema, arquitectura, imple
 
 Guarda un MP4 optimizado en `public/videos/` y configura `project.video`. Añade subtítulos o una descripción visual en `public/videos/<slug>.vtt` y, opcionalmente, `project.videoPoster`. El reproductor utiliza controles nativos, sin autoplay y con `preload="metadata"`.
 
-El almacén actual lleva un aviso visible de **ilustración conceptual**. Consérvalo hasta tener evidencia real. Publica únicamente métricas y demostraciones verificadas. El seguimiento de múltiples objetos y el análisis de eventos permanecen como trabajo previsto.
+El almacén es una ilustración conceptual. Conserva el rótulo «Illustration · not project output» hasta tener evidencia real. Publica únicamente métricas y demostraciones verificadas. El seguimiento de múltiples objetos y el análisis de eventos permanecen como trabajo previsto.
 
 ## Arte generativo y accesibilidad
 
@@ -106,6 +106,7 @@ src/
   content/portfolio.ts    Contenido editable y pendientes
   lib/site.ts             URL y navegación
 scripts/check-content.ts  Validación de enlaces y archivos
+docs/referencias/home/    Láminas y recursos de diseño de Home
 tests/                    Navegación y accesibilidad en navegador
 ```
 

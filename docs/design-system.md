@@ -1,53 +1,90 @@
 # Sistema visual del rediseño
 
-La [visión](design-vision.md) explica el objetivo. Esta guía define cómo debe responder la interfaz. **Aprobado** indica una decisión de diseño para fases futuras. **Propuesta** indica una opción por probar. **Actual** describe el código en [globals.css](../src/app/globals.css) y [layout.tsx](../src/app/layout.tsx).
+La [dirección creativa](design-vision.md) reúne las láminas, los textos y el recorrido aprobados. Aquí se especifica cómo debe responder la interfaz. Las medidas proceden de las composiciones de referencia y se validarán con contenido real. La [aplicación actual](../PROJECT_STATUS.md) sigue usando fondos alternos.
 
 ## Temas globales aprobados
 
-| Uso                  | Noche                              | Día                                     |
-| -------------------- | ---------------------------------- | --------------------------------------- |
-| Fondo principal      | Midnight `#0B1020`                 | Crema arena `#F7F2EC`                   |
-| Texto principal      | Marfil `#F7F2EC`                   | Midnight `#0B1020`                      |
-| Acento               | Rosa editorial `#F45574`           | Rosa oscuro accesible, tono por validar |
-| Detalles secundarios | Lavanda y azul cielo               | Tonos cálidos                           |
-| Personaje            | Jersey rosa y pantalón azul oscuro | Jersey crema y pantalón marrón          |
+**Midnight en la primera visita.** Recordar la elección del visitante al navegar, recargar y volver. Aplicar el mismo fondo a todas las secciones de cada página. Separarlas con espacio, jerarquía tipográfica y líneas finas. Incluir cabecera, menú, pie, tarjetas, diagramas, Canvas, páginas de error y estados de interacción.
 
-La elección afecta a todas las páginas y se mantiene al navegar y volver a visitar la web. Incluir cabecera, menú abierto, pie, tarjetas, diagramas, Canvas, 404 y errores. Al cambiar de sección se conserva el tema. Para la primera visita sin preferencia guardada se **propone empezar en modo noche**.
+| Función          | Midnight  | Sand      |
+| ---------------- | --------- | --------- |
+| Fondo            | `#0B1020` | `#F7F2EC` |
+| Superficie       | `#12192B` | `#FCF9F5` |
+| Texto principal  | `#F7F2EC` | `#0B1020` |
+| Texto secundario | `#A0A4B1` | `#5F5863` |
+| Rosa             | `#F45574` | `#B42B4E` |
+| Lavanda          | `#C4A7FF` | `#795CAD` |
+| Azul             | `#8EC5FC` | `#3C70A2` |
+| Coral            | `#FF8A65` | `#B84A25` |
 
-La **hoja de estilos actual** define colores por duplicado en `@theme inline` y `:root`, con valores también incrustados en SVG y Canvas. El panel original y el CSS incluyen tinta `#27233D`, coral `#FF8A65`, cielo `#8EC5FC`, lavanda `#C4A7FF` y piedra `#CAC2B8`. Son referencias para ensayar, sin garantía de contraste en sus nuevos usos.
-
-En **02** se propone agrupar los colores según su función (fondo, superficie, texto principal y secundario, acento, borde, foco y arte). Medir cada combinación con su fondo real, incluida la numeración del menú móvil claro que falló en la auditoría. Registrar los tonos y contrastes comprobados antes de darlos por definitivos.
+- **Selector.** Sol en Midnight para pasar a Sand y luna en Sand para pasar a Midnight. Contorno circular y punto rosa. El icono indica el destino. Darle un nombre accesible en inglés que comunique el cambio. Mantenerlo visible con el menú móvil cerrado y conservar el foco al activarlo.
+- **Acción principal.** Texto Midnight sobre el rosa de Midnight y texto marfil sobre el rosa de Sand. En las láminas de escritorio se registraron contrastes de 5,77 y 5,56 respectivamente. Volver a medir sobre las superficies reales, incluso durante las transiciones, con transparencias, al enfocar y al abrir el menú claro.
+- **Cambio de tema.** Probar 350–450 ms como orientación. Evitar destellos iniciales y pérdida de legibilidad. Conservar página, posición, foco y pausa del arte. Con movimiento reducido, presentar el resultado directamente.
+- **Fase 02.** Agrupar por función los colores hoy duplicados en [CSS](../src/app/globals.css), SVG y Canvas. Definir bordes y foco accesibles en ambos temas. Resolver el contraste de la numeración del menú móvil. En esta fase se adapta la interfaz existente.
 
 ## Tipografía y espacio
 
 Se conservan las fuentes locales de Fontsource cargadas con `next/font/local`.
 
-| Familia                 | Jerarquía y función                                                                                        |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Instrument Serif        | Título principal de página, encabezados de sección y nombres de proyectos. El nombre completo domina Home. |
-| Instrument Serif Italic | Énfasis editorial breve en una palabra o parte del nombre.                                                 |
-| Manrope                 | Párrafos, navegación, botones e instrucciones.                                                             |
-| JetBrains Mono          | Numeración editorial, etiquetas y datos técnicos breves.                                                   |
+| Familia          | Uso                                                                                                             |
+| ---------------- | --------------------------------------------------------------------------------------------------------------- |
+| Instrument Serif | Nombre, especialización, títulos de sección y de proyectos. Cursiva para el apellido y énfasis editorial breve. |
+| Manrope          | Párrafos, navegación, botones e instrucciones.                                                                  |
+| JetBrains Mono   | Numeración editorial, contador del carrusel, etiquetas técnicas y tecnologías.                                  |
 
-Usar un título principal claro y subtítulos que reflejen la estructura de lectura. Mantener el texto seleccionable. Dar más espacio entre secciones que entre un título y su párrafo. Reservar espacio para la imagen antes de cargarla y para el contorno del foco.
+En la base de escritorio de 1600 px, el saludo mide 24 px, el nombre 140 px, el apellido 145 px, la especialización 68 px y la descripción 23 px. A 390 px, el nombre y el apellido miden 68 y 72 px. Partir de estas proporciones y ajustar según el espacio disponible. Los tamaños de exportación de los PNG incluyen la densidad de pantalla.
 
-Como punto de partida se propone revisar `.container`, `.section-kicker`, `.button` y `.tag` antes de crear variantes. Probar con fuentes cargadas, textos largos en inglés y ampliación del texto. Quedan por validar escala tipográfica, márgenes, anchos de lectura, separaciones, radios, sombras y tiempos de transición.
+Usar un título principal claro y subtítulos semánticos. Mantener el texto seleccionable. Dar más espacio entre secciones que entre un título y su párrafo. Reservar espacio para las imágenes y para el contorno del foco. Revisar `.container`, `.section-kicker`, `.button` y `.tag` antes de crear variantes. Probar textos largos en inglés y ampliación del texto.
 
-## Componentes y comportamiento
+## Cabecera y navegación
 
-| Elemento             | Criterio para implementar y revisar                                                                                                                                                                                        |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cabecera             | Identidad con retorno a Home, navegación coherente, acceso a Contact y selector de tema. Identificar la ubicación actual también sin color. En 404 evitar marcar Projects.                                                 |
-| Menú móvil           | Botón con nombre y estado expandido, enlaces en orden lógico. Al cerrar con Escape, devolver el foco al botón. Al salir con Tab, evitar que el panel tape el destino.                                                      |
-| Selector de tema     | Mostrar y anunciar la elección, permitir teclado y tacto y conservar el foco al cambiar. Validar la persistencia tras recargar y el comportamiento sin almacenamiento.                                                     |
-| Botones              | Acción principal destacada y secundaria de menor peso visual. Usar un botón para una acción como pausar o cambiar de tema.                                                                                                 |
-| Enlaces              | Usar enlaces para cambiar de destino. Texto descriptivo, indicador visible de interacción y misma pestaña para rutas internas. Si falta la URL, omitir la acción o mostrar texto pendiente sin enlace.                     |
-| Pie                  | Firma con acceso al inicio. «Back to top» devuelve al principio de la página en curso, incluida una ficha.                                                                                                                 |
-| Tarjetas de Projects | Composición asimétrica con una pieza destacada, tamaños variables, bordes finos, esquinas ligeramente redondeadas, número, título serif, imagen integrada, etiquetas técnicas y flecha circular. Acceso claro por teclado. |
-| Etiquetas e iconos   | Etiquetas breves y legibles. Reutilizar [icon.tsx](../src/components/ui/icon.tsx). Ocultar adornos a lectores de pantalla y nombrar los controles que solo tienen icono.                                                   |
-| Ilustraciones        | Conservar la silueta completa, posición y expresión entre temas. Una sola descripción si aporta información, alternativa vacía si es decorativa. Mantener visible el aviso del almacén conceptual.                         |
+- **Escritorio.** Cabecera que permanece visible al desplazarse (posición `sticky`) con fondo sólido, línea discreta, sin sombra ni cristal. En la base de 1600 px pasa de unos 87 a 64 px de alto. L. vuelve a Home. Mantener las posiciones horizontales de Home, About, Projects y Contact. Al bajar, reducir la marca, desplazar el selector a la derecha y retirar «Let’s talk ↗» del recorrido de teclado cuando se oculta.
+- **Tablet y móvil.** Mantener la cabecera completa donde quepa, como en la lámina de 820 px. En móvil usar una altura estable de unos 59 px, con L., selector y botón de menú. Anunciar su estado, permitir Escape y restaurar el foco al botón al cerrar con Escape. Al salir con Tab, evitar que el menú tape el destino.
+- **Orientación.** Enlaces internos en la misma pestaña. Distinguir la ruta activa también sin color. Una ficha pertenece a Projects. En 404 evitar una selección falsa. Conservar el salto al contenido y el acceso al inicio de la página en curso. La cabecera debe dejar visibles el foco y los destinos de las anclas.
 
-Con un solo proyecto, dar todo el espacio necesario a VisionOps. Con varios, variar tamaños sin alterar la lectura lógica. En móvil apilar las tarjetas cuando lo pida el contenido. Evitar enlaces anidados y acciones que dependan de pasar el puntero.
+## Selección de proyectos en Home
+
+La selección es editorial y se ordena con proyectos reales. La capacidad deseada a futuro es de 7 a 10 proyectos. Hoy solo hay uno. La galería de `/projects` es independiente de este carrusel.
+
+| Proyectos seleccionados | Si caben dos tarjetas                                                                                          | Si cabe una tarjeta                        |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| Uno                     | VisionOps estática y completa. Se propone formato panorámico, ilustración a la izquierda y texto a la derecha. | Una tarjeta estática a todo el ancho útil. |
+| Dos                     | Ambas visibles, una grande y otra más pequeña, sin rotación.                                                   | Carrusel de dos posiciones.                |
+| Tres o más              | Carrusel con dos tarjetas asimétricas visibles.                                                                | Carrusel con una tarjeta visible.          |
+
+Cuando caben todos los seleccionados, omitir contador, barra, controles y temporizador. Conservar «View projects ↗» como acceso a la galería. Las láminas muestran el caso con más proyectos que posiciones visibles. Falta validar el formato panorámico individual con el contenido real.
+
+### Abrir una ficha y cambiar de proyecto
+
+Cada tarjeta visible, incluida la pequeña, abre su propia ficha directamente en la misma pestaña. Usar un único enlace por tarjeta con la flecha diagonal ↗ integrada, sin círculo. Pulsar, tocar o usar Enter tiene el mismo destino. Mantener la ilustración, el número, la categoría, el título y el resumen. La principal muestra también las tecnologías. Para VisionOps conservar «Illustration · not project output».
+
+La fila inferior lleva a la izquierda el contador del **proyecto principal** y la barra **de tiempo**. «01 / 04» es un ejemplo. Calcular el total a partir de la selección. A la derecha van los tres botones circulares de anterior, pausa o reproducción y siguiente. En móvil esta fila sustituye a los puntos. Las referencias usan diámetros de 56 px en escritorio, 48 px en tablet y 44 px en móvil. Preservar el espacio táctil al estrechar la pantalla.
+
+- **Ratón y tacto.** Las flechas inferiores cambian el proyecto principal sin abrir la ficha. Un deslizamiento horizontal avanza o retrocede sin activar el enlace al soltar. Permitir desplazamiento vertical y ampliación.
+- **Teclado.** Tab y Mayús+Tab recorren enlaces visibles y controles. Enter abre un enlace. Enter o espacio activan un botón. Las teclas ← y → cambian de proyecto solo cuando el foco está en el carrusel. Mantener el foco visible en el control activado o en el proyecto enfocado cuando cambie de tamaño. Evitar que una tarjeta que sale se lleve el foco.
+- **Lectores de pantalla.** Nombrar la sección y los controles en inglés. Comunicar el estado del botón de pausa y la posición tras una acción manual. Evitar anuncios repetidos por la reproducción automática. Excluir las tarjetas ocultas del recorrido y de la lectura.
+
+### Tiempo, pausa y reanudación
+
+El orden es circular. Avanzar una posición cada vez. En dos columnas, la grande sale a la izquierda, la pequeña crece y entra la siguiente por la derecha. Al retroceder se invierte el recorrido. Con una columna cambia la tarjeta visible. Mantener la altura estable y tomar **800 ms** como referencia para la transición.
+
+| Situación                                                | Respuesta prevista                                                                                                                                                                                                                                                                                            |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Primera entrada de la selección en pantalla              | Mostrar primero la selección inicial. Empezar entonces los **5 segundos** de exposición. La barra rosa se llena de izquierda a derecha. Al completarse, avanzar y reiniciar la barra.                                                                                                                         |
+| Puntero o foco de teclado dentro de la tarjeta principal | Congelar el tiempo y la barra. Al salir ambos, continuar desde el progreso conservado si se permite la reproducción.                                                                                                                                                                                          |
+| Puntero sobre la secundaria o los controles              | La mera presencia del puntero no pausa. El foco fuera de la principal tampoco bloquea por sí solo el avance. Proteger siempre el enlace enfocado.                                                                                                                                                             |
+| Flecha, tecla de dirección o deslizamiento               | Mostrar el proyecto solicitado e iniciar un único intervalo de **10 segundos de inactividad**. La barra se llena durante esos 10 segundos y vuelve a empezar tras cada navegación manual. Al completarse, avanzar y recuperar el ritmo de 5 segundos. El puntero y el foco deben estar fuera de la principal. |
+| Pausa explícita                                          | Congelar la barra hasta pulsar reproducir. Permitir navegación manual sin reactivar la reproducción. Al reanudar, conservar el progreso si sigue el mismo proyecto.                                                                                                                                           |
+| Sección fuera de pantalla o pestaña oculta               | Suspender temporizador y transición. Al volver, conservar posición y estado de pausa, sin saltar proyectos por el tiempo transcurrido.                                                                                                                                                                        |
+| Movimiento reducido                                      | Empezar en pausa. Permitir navegación manual directa, sin deslizamientos, fundidos ni crecimiento animado.                                                                                                                                                                                                    |
+
+La pausa explícita prevalece sobre la reanudación por inactividad, el cambio de foco, el cambio de tema y el retorno a la página. Cuando todas las tarjetas ya quepan al cambiar de ancho, detener la reproducción y retirar los controles sobrantes.
+
+## Componentes y estados
+
+Usar enlaces para cambiar de destino y botones para acciones. Omitir enlaces ausentes. Reutilizar [iconos](../src/components/ui/icon.tsx). Ocultar adornos a lectores de pantalla y nombrar controles de solo icono. Dar una sola descripción a una ilustración informativa y una alternativa vacía si es decorativa.
+
+En la galería de Projects conservar composición asimétrica, bordes finos, esquinas ligeramente redondeadas, número, título serif, imagen integrada y etiquetas. La navegación del carrusel corresponde a Home.
 
 ### Estados de interacción
 
@@ -61,7 +98,6 @@ Con un solo proyecto, dar todo el espacio necesario a VisionOps. Con varios, var
 
 ## Adaptación y accesibilidad
 
-- En escritorio, comprobar la composición en tres zonas del Hero y la asimetría de Projects. Reducir columnas antes de solapar textos, imagen o controles. En móvil, conservar el orden de lectura y la navegación con teclado al apilar.
-- El menú actual cambia entre 600 y 601 px. Estos son anchos de prueba. Los cortes definitivos se decidirán con el contenido. Aplicar la [matriz de comprobaciones](roadmap.md#comprobaciones-de-implementación) y añadir 360 px para el retrato.
-- Conservar el salto al contenido, encabezados semánticos, foco visible, contraste y controles manejables con teclado, ratón y tacto. Revisar recortes y desbordamiento en lugar de ocultarlos.
-- Usar transiciones suaves y breves para el tema y el vestuario. Con `prefers-reduced-motion: reduce`, omitir desplazamientos y fundidos, presentar el contenido directamente y dejar el arte estático. Mantener pausa y reanudación cuando haya animación.
+- Usar las láminas de 390, 820 y 1600 px como puntos de comparación. Explorar el paso de composición vertical a lateral entre 430 y 600 px. En el estudio se ensayó la cabecera compacta y una tarjeta por debajo de 760 px. Validar estos cambios con el contenido, el zoom y el espacio disponible. El corte actual de 600/601 px sigue en la [matriz de pruebas](roadmap.md#comprobaciones-de-implementación).
+- Revisar foco, orden de lectura, contraste, recortes y desbordamiento en ambos temas. Ninguna acción depende exclusivamente del puntero o de un gesto. Verificar los extremos de la curva junto al nombre, figura y selección en cada disposición.
+- Respetar movimiento reducido en toda la página. El Canvas conserva sus [controles y límites de actividad](architecture.md#arte-y-recursos).

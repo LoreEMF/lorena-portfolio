@@ -6,6 +6,8 @@ Para preparar una fase, lee el protocolo y salta a su ficha desde la tabla de es
 
 ## Protocolo para cada conversación
 
+Trabajar una fase y un prompt cada vez. Dirección y supervisión revisan por defecto en modo de solo lectura. Preparar el prompt cuando Lorena lo pida, implementar en una conversación separada y contrastar el informe con los archivos, el diff y las evidencias. Si hace falta una corrección, acotarla antes de seguir. Lorena aprueba la fase y realiza el commit.
+
 ### Antes de empezar
 
 1. Leer [AGENTS.md](../AGENTS.md).
@@ -21,7 +23,7 @@ Para preparar una fase, lee el protocolo y salta a su ficha desde la tabla de es
 
 - Convertir el encargo en resultados observables. Conservar el trabajo existente, reutilizar componentes y evitar duplicar datos. Explicar a Lorena las decisiones que afecten al resultado.
 - Mantener la web en inglés y los documentos explicativos en español. Comprobar contenido real y estados sin datos. Las referencias visuales no acreditan experiencia ni resultados.
-- Elegir las herramientas según la fase. **Context7 MCP** sirve para dudas de API que sigan abiertas tras consultar la versión instalada. Dar prioridad a la guía local y no enviar datos personales, credenciales ni código privado. **Playwright MCP** permite comprobar la interfaz local de forma interactiva. Es distinto de la batería automática `npm run test:e2e`.
+- Elegir las herramientas según la fase. Usar **Context7 MCP** para las consultas de bibliotecas, herramientas, servicios o API conforme a las instrucciones del proyecto. Antes de programar, contrastar las guías de Next.js instaladas. No enviar datos personales, credenciales ni código privado. **Playwright MCP** permite comprobar la interfaz local de forma interactiva. Es distinto de la batería automática `npm run test:e2e`.
 - Distinguir incidencias heredadas de regresiones. Para cada defecto anotar ruta, ancho y tema aplicables, pasos, resultado esperado, observación e impacto. Repetir el caso original para justificar su cierre.
 
 ### Comprobaciones de implementación
@@ -38,7 +40,7 @@ npm run format:check
 ```
 
 - Usar Node compatible. Para probar la compilación recién generada, comprobar antes qué escucha en el puerto 3000. Playwright puede reutilizar un servidor local. Usar Chrome instalado o `PLAYWRIGHT_CHANNEL=chromium` con Chromium disponible.
-- Con Playwright MCP revisar visualmente lo modificado. Esperar las fuentes, desplazarse con naturalidad y comprobar ambos temas una vez implementados. Cubrir los anchos pertinentes de **320, 390, 600, 601, 768, 1024, 1440 y 1920 px**. Añadir el ancho original de cada defecto, incluido 360 px para el retrato.
+- Con Playwright MCP revisar visualmente lo modificado. Esperar las fuentes, desplazarse con naturalidad y comprobar ambos temas una vez implementados. Cubrir los anchos pertinentes de **320, 390, 600, 601, 768, 1024, 1440 y 1920 px**. Añadir el ancho original de cada defecto, incluido 360 px para el retrato. En Home comparar también con las [láminas aprobadas](design-vision.md#referencias-de-home) a 390, 820 y 1600 px.
 - Usar Tab, Mayús+Tab, Enter, espacio y Escape según el control. Revisar foco visible, orden, salto al contenido, menú móvil, nombres accesibles, contraste, movimiento reducido, desbordamiento, consola y solicitudes fallidas. Combinar axe con revisión manual.
 - Para documentación, limitarse a revisión, formato, enlaces, rutas y Git según el alcance. Una auditoría de solo lectura puede entregar su informe sin editar el estado.
 
@@ -46,7 +48,7 @@ npm run format:check
 
 Contrastar cada criterio con un resultado observado o una laguna explícita. Revisar el diff y los archivos nuevos. Cuando se permitan cambios documentales, actualizar [estado](../PROJECT_STATUS.md) y registrar verificaciones relevantes con fecha, procedencia y límites. No hacer commits, push, publicaciones ni cambios externos sin permiso expreso.
 
-Para abrir el siguiente chat basta con indicar **fase y objetivo**, **qué se autoriza modificar**, **exclusiones** y **decisiones nuevas**. Remitir a los documentos anteriores. Un plan pendiente no inicia la fase siguiente.
+En cada prompt indicar rol, objetivo, estado previo, referencias, skills y MCP pertinentes, tareas, archivos autorizados, exclusiones y excepciones. Señalar decisiones cerradas, criterios de aceptación, pruebas, revisión visual, permiso documental e informe de continuidad con evidencias. Enlazar las guías para evitar duplicarlas. Un plan pendiente no inicia la fase siguiente.
 
 ## Fase 00. Auditoría técnica inicial
 
@@ -75,16 +77,16 @@ Para abrir el siguiente chat basta con indicar **fase y objetivo**, **qué se au
 - **Archivos previstos** · `.nvmrc`, `package.json`, `package-lock.json`, `eslint.config.mjs`, `.gitignore`, `.prettierignore` y `.github/workflows/ci.yml` según diagnóstico.
 - **Skills y MCP recomendados** · `pre-release` y `code-review`. Context7 para compatibilidad dudosa y Playwright MCP si hay regresiones visibles.
 - **Comprobaciones y aceptación** · Comparar versiones y avisos antes y después, justificar cada cambio o aplazamiento, comprobar exclusiones con `git check-ignore` y repetir los controles de implementación. Verificar instalación reproducible en un entorno limpio cuando proceda.
-- **Resultado esperado** · Entorno compatible persistente y riesgos pendientes identificados con su siguiente acción. Fuera de alcance rediseño, actualizaciones indiscriminadas, correcciones forzadas y publicación.
+- **Resultado** · [Mantenimiento aprobado con observaciones](verification.md#fase-01b) en `f068429`. Permanecen abiertos los [pendientes técnicos](../PROJECT_STATUS.md#problemas-pendientes). El rediseño sigue sin implementar.
 
 ## Fase 02. Sistema de diseño y temas
 
-**Objetivo y alcance** · Tras 01B, aplicar el [sistema visual](design-system.md) para que el visitante elija un tema global persistente y deje de variar el fondo entre secciones.
+**Objetivo y alcance** · Aplicar en las vistas existentes los [temas aprobados](design-system.md#temas-globales-aprobados), las tres tipografías locales y los estilos compartidos. Empezar en Midnight y recordar el tema elegido. Mantener el fondo del tema durante todo el desplazamiento.
 
-- **Tareas y archivos** · Unificar colores repetidos en `src/app/globals.css`, SVG y Canvas de `src/components/art/` y los iconos. Revisar `src/app/layout.tsx`, `src/components/site-header.tsx`, pie y pruebas. Incorporar el selector, resolver el contraste de la numeración móvil en claro y validar secundarios.
+- **Tareas y archivos** · Unificar colores repetidos en `src/app/globals.css`, SVG y Canvas de `src/components/art/` y los iconos. Revisar `src/app/layout.tsx`, `src/components/site-header.tsx`, pie y pruebas. Incorporar el selector visible incluso con el menú móvil cerrado. Mostrar el sol en Midnight y la luna en Sand con el punto rosa. Resolver el contraste de la numeración móvil en claro y comprobar secundarios, bordes y foco.
 - **Skills y MCP recomendados** · `ui-design`, `feature-development` y `frontend-review`. Playwright MCP para tema y contraste. Context7 si hay dudas de hidratación.
-- **Comprobaciones y aceptación** · Aplicar los controles comunes. Probar primera visita, cambio por teclado, navegación, recarga, nueva visita, almacenamiento no disponible, movimiento reducido, menú claro abierto y Canvas pausado. Medir contrastes y comprobar que el tema permanece sin destellos ni errores al activar React.
-- **Resultado esperado** · Dos temas coherentes en las vistas existentes. Fuera de alcance las páginas nuevas, el vestuario definitivo y la nueva composición del Hero.
+- **Comprobaciones y aceptación** · Aplicar los controles comunes. Probar primera visita, cambio por teclado conservando foco y posición, navegación a la ficha y regreso, recarga, nueva visita, almacenamiento no disponible, movimiento reducido, menú claro abierto y Canvas pausado. Medir contrastes y comprobar que el tema permanece sin destellos ni errores al activar React.
+- **Resultado esperado** · Dos temas coherentes en las vistas existentes. Quedan fuera las nuevas rutas, la cabecera compactable, los recursos de producción, el nuevo Hero, el cambio de textos y el carrusel.
 
 ## Fase 03. Arquitectura multipágina y navegación
 
@@ -94,35 +96,36 @@ Para abrir el siguiente chat basta con indicar **fase y objetivo**, **qué se au
 - **Tareas de accesibilidad** · Corregir el foco oculto al tabular con menú móvil abierto, la selección incorrecta en 404 y «Back to top» de VisionOps que ahora vuelve a Home. Conservar anclas internas útiles.
 - **Skills y MCP recomendados** · `feature-development`, `frontend-review` y `code-review`. Playwright MCP para navegación y foco. Context7 ante dudas de rutas.
 - **Comprobaciones y aceptación** · Adaptar las pruebas al cambiar los destinos. Ejecutar controles comunes y recorrer Home → Projects → VisionOps → Projects. Probar acceso directo, Atrás, recarga, misma pestaña, 404 sin selección falsa, retorno arriba sin salir de la ficha y Tab/Escape a 390, 600 y 601 px según el menú visible.
-- **Cabecera durante el desplazamiento** · En escritorio y móvil, comprobar que la cabecera permanece accesible al recorrer cada página y que no tapa contenido, destinos de anclas ni elementos con foco de teclado.
+- **Cabecera durante el desplazamiento** · Implementar la [cabecera aprobada](design-system.md#cabecera-y-navegación). Comprobar la compactación en escritorio, los enlaces estables y el menú compacto en móvil. El selector debe seguir disponible y la cabecera debe dejar visibles las anclas y el foco. Confirmar los destinos de las acciones del Hero.
 - **Resultado esperado** · Páginas navegables y pruebas alineadas. Quedan fuera el diseño final de cada módulo y la creación de contenido.
 
 ## Fase 04. Preparación de ilustraciones de Lorena
 
-**Objetivo y alcance** · Con los temas de 02 y los dos originales aprobados, preparar el personaje que usará 05. Sigue a 03 en el plan.
+**Objetivo y alcance** · Preparar para 05 y 06 las cuatro [ilustraciones de Hero y cierre](design-vision.md#ilustraciones-y-conservación) de Midnight y Sand.
 
-- **Tareas y archivos** · Leer `personaje_lorena_dia.png` y `personaje_lorena_noche.png`. Crear solo derivados autorizados en la futura carpeta `public/`. Separar fondos, optimizar, alinear rostro, mano y apoyo de los pies y preparar sombras por tema.
+- **Tareas y archivos** · Leer los PNG transparentes en las subcarpetas `midnight-i/` y `sand-vii/` de `docs/referencias/home/recursos/`. Generar únicamente los derivados de producción autorizados en `public/`. Mantener intactos el panel, los personajes originales de la raíz, las referencias y los estudios.
 - **Skills y MCP recomendados** · `ui-design` y `frontend-review`. Playwright MCP si hay una vista local autorizada donde comparar las copias.
-- **Comprobaciones y aceptación** · Verificar originales intactos con Git, transparencia, peso, dimensiones y contornos sobre ambos fondos. Superponer las copias para detectar saltos de postura, expresión o escala. Registrar diferencias que requieran revisión.
-- **Resultado esperado** · Par de recursos compatibles para alternar vestuario. Quedan fuera personajes nuevos, ojos animados y montaje del Hero.
+- **Comprobaciones y aceptación** · Medir peso y resolución. Revisar transparencia, contornos y sombras sobre ambos fondos. Superponer cada par y verificar rostro, expresión, pelo, gafas, manos y apoyos. En el Hero comprobar también pies y posición del índice. En el cierre validar el contacto con el botón y la línea del pie.
+- **Resultado esperado** · Dos pares optimizados sin saltos al cambiar de tema. Quedan fuera regeneración de personajes, animación de ojos y montaje de Home.
 
 ## Fase 05. Hero
 
-**Objetivo y alcance** · Presentar a Lorena como protagonista, con los temas de 02, los destinos de 03 y las ilustraciones de 04.
+**Objetivo y alcance** · Presentar a Lorena con la [composición aprobada](design-vision.md#composición-y-curva), los temas de 02, los destinos de 03 y las ilustraciones de 04.
 
-- **Tareas y archivos** · Adaptar `src/app/page.tsx`, `src/app/globals.css`, el componente visual que se necesite y `tests/portfolio.spec.ts`. Usar el nombre como título, saludo, especialización, eslogan secundario y accesos. Retirar el nudo del Hero y conservar el componente y su lógica para 07.
+- **Tareas y archivos** · Adaptar `src/app/page.tsx`, `src/content/portfolio.ts`, estilos, componentes visuales y `tests/portfolio.spec.ts`. Usar los [textos exactos](design-vision.md#textos-y-recorrido-de-home) y comprobar sus consumidores. Preparar la trayectoria compartida con 06. Retirar el nudo del Hero y conservar el componente y su lógica para 07.
 - **Skills y MCP recomendados** · `ui-design`, `feature-development` y `frontend-review`. Playwright MCP para orden, composición y transición.
-- **Comprobaciones y aceptación** · Controles comunes. Verificar las tres zonas en escritorio y la lectura vertical en móvil. Comprobar figura completa, nombre legible, foco en ambos accesos, cambio de ropa sin saltos y ojos estáticos. Actualizar expectativas de título y Canvas, dejando identificado el traslado de sus pruebas.
-- **Resultado esperado** · Portada personal en ambos temas. Fuera de alcance Education, resto de Home e interacciones oculares.
+- **Comprobaciones y aceptación** · Controles comunes. Verificar nombre a la izquierda y figura sentada a la derecha en escritorio y tablet. En móvil comprobar nombre centrado, figura completa, especialización, descripción y acciones. Revisar el paso entre 430 y 600 px, contactos de la curva, foco, ojos estáticos y cambio de ropa sin saltos. Actualizar las pruebas del título y planificar el traslado de las de Canvas.
+- **Resultado esperado** · Presentación personal en ambos temas con el origen de la curva listo para la selección. Fuera de alcance Education, resto de Home e interacciones oculares.
 
 ## Fase 06. Home completa
 
-**Objetivo y alcance** · Con 03 y 05, terminar el recorrido breve de `/` y mantener accesible el contenido trasladado.
+**Objetivo y alcance** · Completar la trayectoria, la selección editorial, el cierre y el pie de Home con los resultados de 03–05.
 
-- **Tareas y archivos** · Componer resumen, selección de proyectos, invitación y pie en `src/app/page.tsx`. Reutilizar `src/content/portfolio.ts`, tarjeta, `src/components/reveal.tsx` y pie cuando proceda. Revisar CSS y pruebas.
-- **Skills y MCP recomendados** · `ui-design`, `feature-development` y `frontend-review`. Playwright MCP para navegación y desplazamiento natural.
-- **Comprobaciones y aceptación** · Controles comunes. Llegar a About Me, Projects, VisionOps y Contact desde Home. Comprobar una sola selección real, lectura sin contenido oculto y pie alcanzable. Usar dos o tres pantallas de escritorio como orientación flexible.
-- **Resultado esperado** · Home ligera sin cambios automáticos de fondo. Fuera de alcance forzar alturas, duplicar páginas completas o añadir tarjetas ficticias.
+- **Tareas y archivos** · Terminar la curva junto a «Selected projects», enlazar «View projects» a la galería y aplicar las [reglas de tarjetas y carrusel](design-system.md#selección-de-proyectos-en-home). Integrar «Let’s talk.», «Contact me» y la firma. Reutilizar `src/content/portfolio.ts`, `src/app/page.tsx`, tarjeta, pie y estilos. Adaptar las pruebas. Conservar «Illustration · not project output» sobre el almacén.
+- **Skills y MCP recomendados** · `ui-design`, `feature-development` y `frontend-review`. Playwright MCP para navegación, interacción y desplazamiento natural.
+- **Contenido real** · Controles comunes. Comprobar VisionOps por sí sola, sin rotación ni controles ficticios. Llegar a About Me, Projects, VisionOps y Contact. Revisar la línea en los anchos de 05, el pie, «Back to top» y la alineación de la mano con el botón.
+- **Contenido de prueba aislado** · Probar dos proyectos en ambas disposiciones y tres o más hasta diez. Revisar el cambio de capacidad alrededor de 760 px. Comprobar los dos enlaces visibles, flechas, tacto, foco, secuencia circular, pausa explícita, pausa de la principal, barra temporal, intervalos de 5 y 10 segundos, movimiento reducido, pestaña oculta y salida de pantalla.
+- **Resultado esperado** · Home breve y natural. No forzar alturas, duplicar páginas ni publicar tarjetas de prueba.
 
 ## Fase 07. About Me, Education, Skills y Beyond Data
 
@@ -137,7 +140,7 @@ Para abrir el siguiente chat basta con indicar **fase y objetivo**, **qué se au
 
 **Objetivo y alcance** · Desarrollar `/projects` sobre 03 y la selección de 06, con la referencia 03 PROJECTS y datos reales. Sigue a 07.
 
-- **Tareas y archivos** · En la página prevista `src/app/projects/page.tsx` y la tarjeta compartida, integrar tamaño destacado, imagen, número, borde, etiquetas y flecha circular. Revisar `src/components/art/project-visual.tsx`, CSS, Home y pruebas. Dejar pendiente la mezcla con categorías hasta decidirla.
+- **Tareas y archivos** · En la página prevista `src/app/projects/page.tsx` y la tarjeta compartida, integrar tamaño destacado, imagen, número, borde, etiquetas y acceso a la ficha. Respetar la flecha diagonal aprobada en Home al compartir la tarjeta. Revisar `src/components/art/project-visual.tsx`, CSS, Home y pruebas. Dejar pendiente la mezcla con categorías hasta decidirla.
 - **Skills y MCP recomendados** · `ui-design`, `feature-development` y `frontend-review`. Playwright MCP para rejilla, teclado y tacto.
 - **Comprobaciones y aceptación** · Controles comunes. VisionOps funciona sola sin huecos artificiales. Verificar orden al apilar, foco completo, aviso de ilustración y acceso a la ficha. Revisar la distribución asimétrica con varios proyectos cuando existan y declarar la cobertura pendiente entretanto.
 - **Resultado esperado** · Galería de tarjetas adaptable a la colección. Fuera de alcance proyectos de relleno, categorías sin aprobar y rediseño interno de fichas.

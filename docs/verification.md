@@ -105,3 +105,17 @@ Con `npm explain` y `npm ls` se rastrearon dependencias **transitivas**, instala
 - Playwright MCP sobre el nuevo build a 1440 × 1000, 768 × 1024 y 390 × 664. Con fuentes cargadas se recorrieron Home, tarjeta, ficha, regreso a Projects y desplazamiento hasta Contact. Se comprobó el menú con Enter y Escape, el retorno del foco, el corte 600/601 px y fotogramas del Canvas en movimiento, pausa, reanudación y movimiento reducido. Sin desbordamiento horizontal ni mensajes de error o advertencia en consola. Las 63 solicitudes registradas devolvieron HTTP 200.
 - Se compararon los seis PNG automáticos de Home y Hero con 00. En móvil coincidieron todos los píxeles. En escritorio y tablet las diferencias quedaron dentro de la zona animada del Hero. Sin regresiones observadas. No hay selector de tema todavía. Siguen abiertos los [defectos heredados](../PROJECT_STATUS.md#problemas-pendientes).
 - Sin `NEXT_PUBLIC_SITE_URL` se verificaron en la compilación la ausencia de canónicas, el sitemap sin entradas y robots sin enlace al mapa. Hay imagen Open Graph en Home y falta en VisionOps (09). Publicación bloqueada hasta configurar el dominio real, reconstruir y verificar la salida. No se publicó ni se ejecutaron workflows remotos.
+
+## Consolidación de Home
+
+**27/12/2026 · Revisión documental previa a 02 sobre `f068429`**
+
+Lorena aprobó 01B con observaciones. Al comenzar la revisión, el árbol estaba limpio. Las referencias locales `redesign` y `origin/redesign` apuntaban a `f068429`. Se contrastaron la Home y los datos actuales con las [decisiones de diseño](design-vision.md#referencias-de-home).
+
+Se revisaron las láminas de escritorio, móvil y tablet en Midnight y la referencia cromática Sand VII. Los nuevos controles se comprobaron visualmente en PNG. El contador de ejemplo y la barra parcialmente llena no acreditan el funcionamiento del carrusel. La adaptación de Sand se especificó sin generar nuevas láminas.
+
+Se compararon byte a byte los nueve PNG de [referencias de Home](referencias/home/) con sus originales de `out/laminas-03/`. Coincidieron los 22 958 440 bytes. Se comprobaron las dimensiones y la presencia de canal alfa en las cuatro ilustraciones de Lorena.
+
+Se comprobaron los enlaces locales y las anclas de los nueve Markdown del proyecto y del traspaso local. Los bloques automáticos de Next.js y las entradas anteriores de este historial coinciden con `f068429`. Pasaron `npm run format:check` y `git diff --check`. Git avisó de la posible conversión de LF a CRLF en Windows.
+
+La revisión se limita a documentación y materiales de diseño. Se conservan las incidencias de la aplicación y las comprobaciones registradas en [01B](#fase-01b). No se repitieron la compilación, las auditorías de dependencias ni las pruebas de navegador de la aplicación.

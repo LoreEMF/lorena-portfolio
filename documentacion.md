@@ -98,12 +98,13 @@ lorena-portfolio/
 │   └── lib/site.ts                Navegación, nombre y URL del sitio
 ├── scripts/check-content.ts      Validación de los datos configurados
 ├── tests/portfolio.spec.ts        Pruebas en navegador
+├── docs/referencias/home/         Láminas e ilustraciones aprobadas de Home
 ├── docs/verification.md           Registro de verificaciones anteriores
 ├── package.json                  Dependencias y comandos disponibles
 ├── package-lock.json             Versiones exactas de las dependencias
 ├── README.md                     Resumen técnico y preparación de publicación
 ├── AGENTS.md                     Convenciones del proyecto
-└── diseño_porfolio_ideal.png      Referencia visual
+└── diseño_porfolio_ideal.png      Panel original de inspiración
 ```
 
 La carpeta `public/` **todavía no existe** en la estructura revisada. Se creará cuando añadas recursos como el CV, una foto, un vídeo o copias optimizadas de las ilustraciones. Los gráficos que ves hoy se dibujan mediante código y las fuentes proceden de los paquetes locales de Fontsource. Los originales `personaje_lorena_dia.png` y `personaje_lorena_noche.png` están en la raíz y se conservan sin cambios.
@@ -185,7 +186,9 @@ Es una lista para recordar qué datos o materiales faltan. La utiliza `npm run c
 
 Los datos personales se centralizan en `portfolio.ts`, pero **no todos los textos visibles salen de ese archivo**. Por ejemplo, “Turning data into meaningful impact” está en `src/app/page.tsx`. Para localizar un texto editorial, usa la búsqueda global de tu editor.
 
-La referencia visual es `diseño_porfolio_ideal.png`: fondos azul noche y marfil, acentos rosas discretos, Instrument Serif para titulares, Manrope para texto y JetBrains Mono para etiquetas. Las fuentes se cargan en `layout.tsx` desde archivos instalados por Fontsource y se sirven localmente.
+La web actual usa Instrument Serif para titulares, Manrope para texto y JetBrains Mono para etiquetas. Las fuentes se cargan en `layout.tsx` desde archivos instalados por Fontsource y se sirven localmente.
+
+Para comparar la web con el diseño aprobado, abre las [láminas de Home](docs/design-vision.md#referencias-de-home). Las copias en `docs/referencias/home/` son material de diseño. Editar un PNG de esa carpeta no cambia la aplicación. El panel original `diseño_porfolio_ideal.png` sigue orientando la galería de Projects.
 
 ### El arte matemático de `generative-field.tsx`
 
