@@ -1,6 +1,6 @@
 # Sistema visual del rediseño
 
-La [dirección creativa](design-vision.md) reúne las láminas, los textos y el recorrido aprobados. Aquí se especifica cómo debe responder la interfaz. Las medidas proceden de las composiciones de referencia y se validarán con contenido real. La [aplicación actual](../PROJECT_STATUS.md) sigue usando fondos alternos.
+La [dirección creativa](design-vision.md) reúne las láminas, los textos y el recorrido aprobados. Aquí se especifica cómo debe responder la interfaz. La [aplicación local](../PROJECT_STATUS.md) ya usa los dos temas. Las medidas de las composiciones futuras se validarán con contenido real en sus respectivas fases.
 
 ## Temas globales aprobados
 
@@ -17,10 +17,14 @@ La [dirección creativa](design-vision.md) reúne las láminas, los textos y el 
 | Azul             | `#8EC5FC` | `#3C70A2` |
 | Coral            | `#FF8A65` | `#B84A25` |
 
-- **Selector.** Sol en Midnight para pasar a Sand y luna en Sand para pasar a Midnight. Contorno circular y punto rosa. El icono indica el destino. Darle un nombre accesible en inglés que comunique el cambio. Mantenerlo visible con el menú móvil cerrado y conservar el foco al activarlo.
-- **Acción principal.** Texto Midnight sobre el rosa de Midnight y texto marfil sobre el rosa de Sand. En las láminas de escritorio se registraron contrastes de 5,77 y 5,56 respectivamente. Volver a medir sobre las superficies reales, incluso durante las transiciones, con transparencias, al enfocar y al abrir el menú claro.
-- **Cambio de tema.** Probar 350–450 ms como orientación. Evitar destellos iniciales y pérdida de legibilidad. Conservar página, posición, foco y pausa del arte. Con movimiento reducido, presentar el resultado directamente.
-- **Fase 02.** Agrupar por función los colores hoy duplicados en [CSS](../src/app/globals.css), SVG y Canvas. Definir bordes y foco accesibles en ambos temas. Resolver el contraste de la numeración del menú móvil. En esta fase se adapta la interfaz existente.
+### Aplicación en la Fase 02
+
+- **Paleta compartida.** [CSS](../src/app/globals.css) define los colores en `:root` y sustituye los de Sand en `:root[data-theme="sand"]`. Usar `--background` para el fondo común, `--surface` para tarjetas y paneles, `--text` y `--muted` para texto. Tailwind enlaza sus utilidades mediante `@theme inline`. Los SVG usan las mismas variables y el Canvas lee la [paleta activa](architecture.md#gestión-del-tema).
+- **Límites y controles.** `--line` separa secciones y `--border` perfila etiquetas. Reservar `--control` para el contorno del selector, `--focus` para el foco y `--tint` para superficies de interacción. Las líneas decorativas tenues por sí solas no identifican una acción. El índice desplaza el enlace enfocado dentro de la franja horizontal y dibuja su contorno hacia dentro.
+- **Selector.** Botón circular de 44 × 44 px y punto rosa. El sol anuncia «Switch to Sand» y la luna «Switch to Midnight». Está disponible con el menú cerrado. Conserva el foco. En 02 la cabecera permanece visible a altura estable por ancho. Su futura compactación se describe más abajo.
+- **Acción principal.** `--on-accent` da texto Midnight sobre el rosa de Midnight y texto marfil sobre el rosa de Sand. Los [contrastes medidos](verification.md#contraste-sobre-el-arte) en reposo son 5,77:1 y 5,56:1, también para los números del menú. El fondo al pasar el puntero usa `--accent-hover`.
+- **Cambio de tema.** La página cambia de paleta de inmediato en ambos sentidos, sin barrido ni fundido de pantalla. Solo el sol y la luna intercambian su opacidad durante 200 ms, sin girar ni desplazarse. Con movimiento reducido, también cambian al instante. Conservar el foco, la posición de lectura y la pausa del arte.
+- **Texto sobre el arte.** Las etiquetas del nudo llevan el fondo del tema al 94 % con margen interior. Hasta 800 px se atenúa la parte del arte de contacto que cruza el texto. El retrato provisional y el almacén tienen rótulos sobre fondos sólidos. Conservar «Illustration · not project output».
 
 ## Tipografía y espacio
 

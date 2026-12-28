@@ -2,9 +2,9 @@
 
 Porfolio personal de Lorena Elena Mohanu sobre ciencia de datos, inteligencia artificial y creatividad. La web está en inglés y utiliza Next.js App Router, React, TypeScript estricto, Tailwind CSS, CSS personalizado y Canvas. Está pensada para desplegarse en Vercel sin backend propio ni base de datos.
 
-**Hoy** se navega por anclas entre Home, About, Selected Work, Skills y Contact en `/`. VisionOps tiene su propia ficha en `/projects/visionops`. La portada muestra el eslogan y arte generativo. Los fondos dependen de la sección.
+**Hoy** se navega por anclas entre Home, About, Selected Work, Skills y Contact en `/`. VisionOps tiene su propia ficha en `/projects/visionops`. La portada muestra el eslogan y arte generativo. La primera visita empieza en Midnight. El botón de la cabecera alterna entre Midnight y Sand en toda la web y recuerda la elección si el navegador permite guardarla.
 
-**Home tiene un [diseño aprobado](docs/design-vision.md#referencias-de-home) pendiente de implementación.** El nombre y Lorena sentada sobre una curva rosa encabezan la presentación. La curva conduce a «Selected projects». Con VisionOps como única selección habrá una tarjeta estática. La web empezará en Midnight y recordará el tema elegido. About Me, Projects y Contact tendrán páginas propias. El nudo matemático pasará a Education.
+**La composición de Home tiene un [diseño aprobado](docs/design-vision.md#referencias-de-home) pendiente de implementación.** El nombre y Lorena sentada sobre una curva rosa encabezan la presentación. La curva conduce a «Selected projects». Con VisionOps como única selección habrá una tarjeta estática. About Me, Projects y Contact tendrán páginas propias. El nudo matemático pasará a Education.
 
 ## Índice de documentación
 
@@ -92,7 +92,7 @@ El almacén es una ilustración conceptual. Conserva el rótulo «Illustration �
 - Pausa cuando el arte sale del viewport o se oculta la pestaña.
 - `prefers-reduced-motion` produce una composición estática y minimiza las transiciones.
 - Control de pausa en la portada y composición generativa estática en contacto.
-- Enlace para saltar al contenido y menú con cierre mediante Escape. Quedan [incidencias de foco y contraste](PROJECT_STATUS.md#problemas-pendientes).
+- Enlace para saltar al contenido y menú con cierre mediante Escape o al salir de la cabecera con Tab. Quedan [incidencias de accesibilidad](PROJECT_STATUS.md#problemas-pendientes).
 
 ## Estructura
 
@@ -105,6 +105,7 @@ src/
     ui/                   Primitivas gráficas
   content/portfolio.ts    Contenido editable y pendientes
   lib/site.ts             URL y navegación
+  lib/theme.ts            Preferencia de tema y cambio de paleta
 scripts/check-content.ts  Validación de enlaces y archivos
 docs/referencias/home/    Láminas y recursos de diseño de Home
 tests/                    Navegación y accesibilidad en navegador

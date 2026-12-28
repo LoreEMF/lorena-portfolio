@@ -71,6 +71,8 @@ Para trabajar en local puedes dejar `NEXT_PUBLIC_SITE_URL` sin configurar. No ne
 
 Home, About, Projects, Skills y Contact son **secciones de una misma página**, conectadas mediante anclas como `#about`. Las fichas de proyectos sí tienen una página independiente.
 
+La primera visita empieza en **Midnight**. Pulsa el sol de la cabecera para pasar a **Sand** y la luna para volver a Midnight. El botón funciona también con Enter o espacio. Comprueba el cambio al abrir VisionOps y al recargar. El navegador guarda la preferencia por origen, de modo que usar otro puerto o cambiar entre `localhost` y `127.0.0.1` puede mostrar una elección distinta.
+
 Para revisar el aspecto móvil desde el ordenador, abre las herramientas de desarrollo del navegador con F12 y activa la vista de dispositivos. Comprueba también el menú móvil y que no aparezca desplazamiento horizontal.
 
 ## 2. Cómo se organiza el proyecto
@@ -95,7 +97,9 @@ lorena-portfolio/
 │   │   ├── site-header.tsx        Cabecera y navegación
 │   │   ├── site-footer.tsx        Pie de página
 │   │   └── reveal.tsx             Aparición de elementos al hacer scroll
-│   └── lib/site.ts                Navegación, nombre y URL del sitio
+│   └── lib/
+│       ├── site.ts                Navegación, nombre y URL del sitio
+│       └── theme.ts               Lectura inicial y cambio de tema
 ├── scripts/check-content.ts      Validación de los datos configurados
 ├── tests/portfolio.spec.ts        Pruebas en navegador
 ├── docs/referencias/home/         Láminas e ilustraciones aprobadas de Home
@@ -171,7 +175,8 @@ Es una lista para recordar qué datos o materiales faltan. La utiliza `npm run c
 | [src/app/projects/[slug]/page.tsx](src/app/projects/[slug]/page.tsx)                             | Plantilla común de las fichas. Busca el proyecto por `slug`, genera sus metadatos y muestra sus apartados. No hace falta crear otro archivo de página por cada proyecto. |
 | [src/app/layout.tsx](src/app/layout.tsx)                                                         | Envuelve todas las páginas. Configura el idioma inglés, las fuentes locales, los metadatos generales y el enlace para saltar al contenido.                               |
 | [src/app/globals.css](src/app/globals.css)                                                       | Paleta, tipografías aplicadas, espaciados, botones, rejillas, adaptación móvil, foco visible y movimiento reducido. Buena parte del diseño está aquí.                    |
-| [src/components/site-header.tsx](src/components/site-header.tsx)                                 | Logotipo tipográfico, enlaces, sección activa y apertura/cierre del menú móvil con soporte de teclado.                                                                   |
+| [src/components/site-header.tsx](src/components/site-header.tsx)                                 | Logotipo tipográfico, enlaces, sección activa, selector de tema y menú móvil con soporte de teclado.                                                                     |
+| [src/lib/theme.ts](src/lib/theme.ts)                                                             | Lee `portfolio-theme` antes de pintar la página y guarda la elección en `localStorage`. Si está bloqueado, la elección dura mientras siga abierto el documento.          |
 | [src/components/site-footer.tsx](src/components/site-footer.tsx)                                 | Firma, texto del pie y enlace para volver arriba.                                                                                                                        |
 | [src/components/reveal.tsx](src/components/reveal.tsx)                                           | Detecta los elementos con `data-reveal` y activa su aparición al entrar en pantalla.                                                                                     |
 | [src/components/art/generative-field.tsx](src/components/art/generative-field.tsx)               | Dibuja el arte paramétrico en Canvas y controla su animación, interacción y pausa.                                                                                       |
@@ -196,7 +201,7 @@ Este componente dibuja un nudo paramétrico con curvas y puntos, proyectado sobr
 
 - `variant="hero"` es la variante de portada: animada, con respuesta al puntero y botón de pausa.
 - `variant="contact"` es la composición estática de contacto.
-- Las fórmulas y la función `draw` controlan la forma y los colores; `globals.css` controla su espacio y las etiquetas alrededor.
+- Las fórmulas y la función `draw` controlan la forma. `globals.css` define la paleta, el espacio y las etiquetas. Al cambiar de tema, ambos dibujos leen los nuevos colores y el nudo pausado conserva su posición.
 - La animación tiene un límite de 30 fps, densidad de píxel máxima de 1.5 y menos detalle en superficies pequeñas. Se detiene fuera de pantalla y al ocultar la pestaña, y respeta la preferencia de movimiento reducido.
 
 Si lo modificas, conserva esas condiciones y evita actualizar el estado de React en cada fotograma.

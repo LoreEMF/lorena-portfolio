@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { themeScript } from "@/lib/theme";
 import {
   displayName,
   getSiteUrl,
@@ -73,7 +74,6 @@ export const metadata: Metadata = {
   },
 };
 export const viewport: Viewport = {
-  themeColor: "#0B1020",
   width: "device-width",
   initialScale: 1,
 };
@@ -84,8 +84,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="midnight"
+      suppressHydrationWarning
       className={`${serif.variable} ${sans.variable} ${mono.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a className="skip-link" href="#main-content">
           Skip to content

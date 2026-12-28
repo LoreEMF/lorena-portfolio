@@ -1,18 +1,20 @@
+import Link from "next/link";
 import { Arrow } from "./ui/icon";
 import { profile } from "@/content/portfolio";
 
 export function SiteFooter({ detail = false }: { detail?: boolean }) {
+  const FooterLink = detail ? Link : "a";
   return (
-    <footer className={`site-footer ${detail ? "footer-light" : ""}`}>
+    <footer className="site-footer">
       <div className="container footer-inner">
-        <a href={detail ? "/" : "#home"} className="footer-signature">
+        <FooterLink href={detail ? "/" : "#home"} className="footer-signature">
           {profile.name}
           <span>.</span>
-        </a>
+        </FooterLink>
         <p>Analytical mind. Creative spirit.</p>
-        <a href={detail ? "/#home" : "#home"} className="back-to-top">
+        <FooterLink href={detail ? "/#home" : "#home"} className="back-to-top">
           Back to top <Arrow direction="up-right" />
-        </a>
+        </FooterLink>
       </div>
     </footer>
   );

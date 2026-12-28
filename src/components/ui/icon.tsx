@@ -26,6 +26,34 @@ export function Arrow({ className = "", direction = "right" }: Props) {
   );
 }
 
+export function ThemeIcon({ sun = false }: { sun?: boolean }) {
+  return (
+    <svg
+      width="25"
+      height="25"
+      viewBox="0 0 28 28"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.25"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      {sun ? (
+        <>
+          <circle cx="14" cy="14" r="5" />
+          <path d="M14 2v3m0 18v3M2 14h3m18 0h3M5.5 5.5l2.1 2.1m12.8 12.8 2.1 2.1m-17 0 2.1-2.1" />
+        </>
+      ) : (
+        <path
+          d="M11 3.8A10.4 10.4 0 1 0 24.2 17 10.5 10.5 0 0 1 11 3.8Z"
+          strokeLinejoin="round"
+        />
+      )}
+      <circle cx="21.5" cy="6.5" r="1.9" fill="var(--accent)" stroke="none" />
+    </svg>
+  );
+}
+
 export function Spark({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -80,7 +108,7 @@ export function Geometry({
               cx={x}
               cy={y}
               r="2.5"
-              fill="var(--ivory)"
+              fill="var(--background)"
             />
           ))}
         </g>
@@ -109,7 +137,7 @@ export function Geometry({
       {kind === "impact" && (
         <g stroke="currentColor" strokeWidth=".9">
           <path d="m32 4 23 15v27L32 60 9 46V19L32 4Zm0 0v56M9 19l23 14 23-14M9 46l23-13 23 13M20 12v27l23 14M44 12v27L21 53" />
-          <circle cx="32" cy="33" r="5" fill="var(--ivory)" />
+          <circle cx="32" cy="33" r="5" fill="var(--background)" />
         </g>
       )}
     </svg>

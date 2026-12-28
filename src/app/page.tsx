@@ -17,11 +17,7 @@ export default function Home() {
       <SiteHeader />
       <RevealController />
       <main id="main-content">
-        <section
-          id="home"
-          className="hero dark-section"
-          aria-labelledby="hero-heading"
-        >
+        <section id="home" className="hero" aria-labelledby="hero-heading">
           <div className="container hero-inner">
             <div className="hero-copy">
               <p className="eyebrow hero-eyebrow">
@@ -74,7 +70,7 @@ export default function Home() {
 
         <section
           id="about"
-          className="about-section light-section"
+          className="about-section"
           aria-labelledby="about-heading"
         >
           <div className="container">
@@ -159,7 +155,7 @@ export default function Home() {
 
         <section
           id="projects"
-          className="projects-section dark-section"
+          className="projects-section"
           aria-labelledby="projects-heading"
         >
           <div className="container">
@@ -235,9 +231,11 @@ export default function Home() {
                   <Link
                     className="project-visual-link"
                     href={`/projects/${project.slug}`}
-                    aria-label={`Read the ${project.title} case study`}
                   >
-                    <ProjectVisual visual={project.visual} />
+                    <span className="sr-only">
+                      Read the {project.title} case study.
+                    </span>
+                    <ProjectVisual visual={project.visual} decorative />
                     <span className="project-visual-note">
                       {project.visual === "visionops"
                         ? "FROM PIXELS TO UNDERSTANDING"
@@ -262,7 +260,7 @@ export default function Home() {
 
         <section
           id="skills"
-          className="skills-section dark-section"
+          className="skills-section"
           aria-labelledby="skills-heading"
         >
           <div className="container skills-layout">
@@ -332,7 +330,7 @@ export default function Home() {
 
         <section
           id="contact"
-          className="contact-section light-section"
+          className="contact-section"
           aria-labelledby="contact-heading"
         >
           <div className="container contact-inner">

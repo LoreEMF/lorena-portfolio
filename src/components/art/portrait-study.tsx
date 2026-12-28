@@ -22,7 +22,7 @@ export function PortraitStudy() {
             fill="none"
             aria-hidden="true"
           >
-            <g stroke="#27233D" strokeWidth=".6" opacity=".56">
+            <g stroke="var(--text)" strokeWidth=".6" opacity=".56">
               {Array.from({ length: 18 }, (_, i) => (
                 <ellipse
                   key={i}
@@ -38,12 +38,15 @@ export function PortraitStudy() {
                 strokeDasharray="2 5"
               />
             </g>
-            <g fill="#F45574">
+            <g fill="var(--accent)">
               <circle cx="100" cy="430" r="3" />
               <circle cx="240" cy="350" r="3" />
               <circle cx="380" cy="410" r="3" />
             </g>
-            <path d="M50 85c45 0 45-40 85-40m-9-3 10 2-4 9" stroke="#27233D" />
+            <path
+              d="M50 85c45 0 45-40 85-40m-9-3 10 2-4 9"
+              stroke="var(--text)"
+            />
           </svg>
           <span className="portrait-initial" aria-hidden="true">
             L

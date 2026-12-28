@@ -119,3 +119,94 @@ Se compararon byte a byte los nueve PNG de [referencias de Home](referencias/hom
 Se comprobaron los enlaces locales y las anclas de los nueve Markdown del proyecto y del traspaso local. Los bloques automáticos de Next.js y las entradas anteriores de este historial coinciden con `f068429`. Pasaron `npm run format:check` y `git diff --check`. Git avisó de la posible conversión de LF a CRLF en Windows.
 
 La revisión se limita a documentación y materiales de diseño. Se conservan las incidencias de la aplicación y las comprobaciones registradas en [01B](#fase-01b). No se repitieron la compilación, las auditorías de dependencias ni las pruebas de navegador de la aplicación.
+
+## Fase 02
+
+**28/12/2026 · Sistema de diseño y temas en `redesign` desde `3a4a988`. Pendiente de revisión y aprobación por Lorena y la conversación de dirección.**
+
+### Punto de recuperación
+
+- **Prompt 04, 27/12.** Quedaron once archivos modificados y [theme.ts](../src/lib/theme.ts) sin seguimiento. Se recuperaron los temas, la cabecera, los estilos, las adaptaciones de SVG y Canvas y las pruebas. El registro original describe un contraste de 2,95:1 en el menú claro de VisionOps a 390 px, problemas de actualización de `theme-color` y una fila mal repintada con densidad 1,5. Se corrigieron en esa conversación.
+- **Evidencia original.** Se leyeron los resultados dentro de los informes de `out/fase02/`. `preliminar` no ejecutó casos, `preliminar-chrome` tuvo 30 aciertos y 9 fallos. `chrome`, `final` y la última ejecución `revision` registraron 39/39. Se revisaron las capturas de `antes/` y `revision/`. La comprobación de error provocado y la recuperación de Home mediante «Try again» proceden de 04. Se conservan imágenes del error en ambos temas. En 04B se revisaron las imágenes y el código, sin volver a provocar el error.
+- **Continuación 04B, 28/12.** Se revisaron el diff completo, el archivo nuevo y las cuatro láminas vigentes. Se corrigieron el contraste sobre el arte y el foco del índice. Se reforzaron las comprobaciones de nombres y del regreso al inicio. Las evidencias nuevas están en `out/fase02/continuacion/`, ignorada por Git. Los archivos con sufijo `3012` corresponden al diagnóstico anterior a estas correcciones. Para el resultado final usar los de `3014` y el informe de la continuación.
+
+### Controles finales
+
+Windows, Node 22.24.0, npm 10.9.9, Next.js 16.5.3, React 19.3.1, TypeScript 6.0.3, Tailwind 4.3.3, Playwright 1.64.1 y Chrome local 159.0.8154.113. El puerto 3000 pertenecía a otro proceso de Next.js y se dejó activo. Se usó un archivo local de verificación `pruebas.cjs` que hereda la configuración del proyecto y dirige servidor, cliente e informes a ubicaciones aisladas. Sin cambios en dependencias, configuración versionada ni CI.
+
+| Comprobación                                                       | Resultado en 04B                                                                                                                                                                                                                        | Evidencia en `out/fase02/continuacion/`     |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `npm run lint`, `npm run typecheck`                                | Pasaron. Se corrigió un ancho posiblemente indefinido en la prueba nueva antes de repetir los controles.                                                                                                                                | `controles.log`                             |
+| `npm run check:content`                                            | Un proyecto real válido y seis grupos de pendientes editoriales.                                                                                                                                                                        | `controles.log`                             |
+| `npm run build`                                                    | 8/8. Home estática y VisionOps prerenderizada.                                                                                                                                                                                          | `build.log`                                 |
+| Identidad de la compilación                                        | El HTML de Home de los puertos 3013 y 3014 coincidió byte a byte con `.next/server/app/index.html` e incluyó el identificador `ZlZp1fDR5Wl6MGgsMRfEz`.                                                                                  | `build-3013.json`, `build-3014.json`        |
+| `npm run test:e2e -- --config=out/fase02/continuacion/pruebas.cjs` | Puerto 3013 sin reutilización. **42 esperadas, 0 inesperadas, 0 omitidas y 0 inestables**. 14 casos por perfil, incluidos los comportamientos anteriores y el recorrido del índice. Aviso de terminal sobre `NO_COLOR` y `FORCE_COLOR`. | `informe/index.html`, `e2e.log`, `pruebas/` |
+| `npm run format:check` y `git diff --check`                        | Pasaron. Avisos de Git sobre la eventual conversión de LF a CRLF en Windows.                                                                                                                                                            | `formato.log` y revisión local de Git       |
+
+### Arranque, navegación y movimiento
+
+- Primera visita en Midnight incluso con sistema claro. Se verificaron ambos sentidos, recarga, apertura de otra pestaña del mismo contexto en la ficha, vuelta a Home, preferencia inválida y acceso denegado a almacenamiento. Sin almacenamiento se conserva la selección al navegar dentro del mismo documento. La prueba de reapertura no incluye reiniciar el equipo ni borrar datos.
+- En `arranque.json` se registraron 11 muestras en la primera visita en Midnight. Con JavaScript externo retrasado 900 ms en las dos cargas siguientes, Sand estaba aplicado antes de la primera pintura registrada de la ficha y de Home. Las dos series de 12 muestras en Sand mantuvieron fondo y `theme-color`. Sin avisos de hidratación. Se verificó la etiqueta del documento, sin medir el color físico de la barra de cada navegador.
+- En `transicion-mcp.json` y `transicion-820.png` se comprobó la apertura circular de 400 ms con el arte detenido. Solo aparecieron las dos combinaciones de texto y fondo en las muestras. El selector mantuvo sus coordenadas, foco y desplazamiento. Cambio directo al emular movimiento reducido y al simular la ausencia de la API.
+- Los dos Canvas cambiaron de color y recuperaron los mismos píxeles al volver al tema original en pausa. Se observó actividad con el puntero, suspensión fuera de pantalla y reanudación. Un cambio en pausa produjo un repintado por Canvas y ningún dibujo continuo. En la ficha no quedaron Canvas. Se revisaron la cancelación de fotogramas, las escuchas y los observadores. Se conservan los límites de 30 fps y densidad 1,5.
+- Las pruebas de cambio de pestaña con Chrome automatizado siguieron informando `visible`. En `pausa-mcp.json` se simuló `document.hidden` y el evento de visibilidad. Hubo un repintado al sincronizar y ningún bucle durante el intervalo oculto. Queda sin confirmar la suspensión al minimizar una ventana real.
+
+### Contraste sobre el arte
+
+Se usaron como referencia 4,5:1 para texto normal y 3:1 para texto grande y señales visuales necesarias. Axe dejó comprobaciones inconclusas por transparencias, superposición o recorte. Se complementó con estilos calculados, revisión visual y medición de píxeles en Chrome.
+
+En Home se compararon capturas con y sin relleno y sombra de texto en las mismas posiciones, con fuentes listas y movimiento reducido. Se calculó la relación entre el color CSS del texto y el fondo compuesto en los píxeles afectados. La muestra incluyó etiquetas y controles del Hero, encabezado de About, rótulos del retrato y del almacén, y Contact. La inicial decorativa del retrato está oculta a lectores de pantalla y se revisó visualmente por separado.
+
+La primera medición detectó siete fragmentos bajo umbral, entre ellos «PDF to be added» a 768 px con 3,15:1 y 3,03:1. En Sand a 320 px la medición del borde de «ORDER MEETS» incluyó un píxel fuera del fondo protector. Se añadieron 2 px interiores a las etiquetas y se atenuó el dibujo detrás de Contact hasta 800 px. El mismo texto del PDF alcanzó 6,31:1 y 5,06:1 a 768 px.
+
+La comprobación final cubrió **2.040 fragmentos** en ambos temas a 320, 360, 390, 430, 480, 600, 601, 640, 700, 768, 800, 801, 820, 1024, 1100, 1101, 1440, 1600 y 1920 px. Ninguno quedó bajo el umbral correspondiente. Se midieron fondos sólidos de VisionOps y 404 también con el menú abierto. Ver `contraste-3014.json`, `contraste.cjs` y `superficies-mcp.json`.
+
+| Combinación o mínimo observado                                | Midnight |    Sand |
+| ------------------------------------------------------------- | -------: | ------: |
+| Texto principal sobre fondo                                   |  17,01:1 | 17,01:1 |
+| Texto secundario sobre fondo                                  |   7,61:1 |  6,16:1 |
+| Texto secundario sobre superficie                             |   7,04:1 |  6,53:1 |
+| Números del menú, foco sobre fondo y texto del botón rosa     |   5,77:1 |  5,56:1 |
+| Texto del botón rosa al pasar el puntero                      |   6,45:1 |  6,52:1 |
+| Contorno del selector sobre fondo                             |   5,50:1 |  3,54:1 |
+| Foco sobre superficie                                         |   5,33:1 |  5,89:1 |
+| Rótulos del nudo sobre el arte                                |   7,04:1 |  5,71:1 |
+| Texto secundario sobre el arte de Contact                     |   6,22:1 |  5,01:1 |
+| Texto grande sobre el arte de Contact, incluido el punto rosa |   4,92:1 |  4,74:1 |
+| «Illustration · not project output»                           |  17,01:1 | 17,01:1 |
+
+En el diagnóstico, axe capturó en About cuatro contrastes transitorios durante la aparición al desplazar la página. Se repitió la prueba esperando a que la animación existente terminara. Esos avisos desaparecieron. Los mínimos de la tabla son de vistas asentadas, sin garantía sobre todos los fotogramas, ampliaciones o navegadores.
+
+### Nombres accesibles heredados
+
+Diagnóstico histórico de 04B. Los tres casos se corrigieron en el [ajuste posterior](#ajuste-posterior-a-04b).
+
+Los fragmentos que generan los rótulos y sus nombres coinciden línea a línea con `3a4a988`. También coincide el contenido de `portfolio.ts`. Ver `nombres-base.json` y `axe-3014.json`. La auditoría de 01B no incluía la etiqueta `wcag21a`. Al añadirla, axe detectó `label-content-name-mismatch`. Los controles conservan sus nombres anteriores. El texto visible puede resultar difícil de usar como comando de voz.
+
+| Elemento                       | Texto visible                                                                                     | Nombre accesible actual                                                                             | Propuesta pendiente de autorización                                                                                               |
+| ------------------------------ | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `.wordmark` en la cabecera     | L.                                                                                                | Lorena Elena Mohanu — home                                                                          | Iniciar el nombre con «L.» y conservar la identificación y el destino.                                                            |
+| `.motion-toggle` en Home       | Pause motion, Resume motion o Static artwork                                                      | Pause artwork animation, Resume artwork animation o Animation disabled by reduced motion preference | Usar el texto visible como nombre en cada estado y pasar la explicación del movimiento reducido a una descripción.                |
+| `.project-visual-link` en Home | COMPUTER VISION / CONCEPT STUDY, Illustration · not project output y FROM PIXELS TO UNDERSTANDING | Read the VisionOps case study                                                                       | Asociar los tres textos visibles mediante `aria-labelledby` y añadir el destino de VisionOps al nombre. Mantener el aviso exacto. |
+
+El permiso para cambiar etiquetas se limita al selector de tema. Estos tres casos siguen abiertos. La prueba solo anota la regla y el selector correspondientes tras comprobar texto visible y nombre exactos en movimiento reducido. Fallan otros selectores, reglas o pares distintos. Se verificaron además los estados activo y pausado fuera de la batería. Al autorizar las correcciones, actualizar las expectativas y retirar las anotaciones resueltas. **Las 42 pruebas superadas no certifican conformidad WCAG.**
+
+### Inspección visual e interacción
+
+- **Matriz.** Home, VisionOps y 404 en ambos temas a 320, 360, 390, 600, 601, 768, 820, 1024, 1440, 1600 y 1920 px. Sin desbordamiento de página ni solapamiento entre controles de cabecera. Selector de 44 × 44 px en los 66 casos. En `matriz-mcp.json` las seis solicitudes a 601 px devolvieron `innerWidth` de 602 por redondeo. La segunda ejecución `matriz-chrome.json` verificó los anchos exactos. El único error de consola de la matriz fue el HTTP 404 intencionado.
+- **Recorridos con Playwright MCP.** En `recorridos-mcp.json`, seis recorridos a 390, 768 y 1440 px, uno por tema y ancho. Se esperaron fuentes, se recorrieron Home y la ficha con rueda y se volvió a Projects. Las apariciones de Home alcanzaron opacidad completa sin forzarlas. Cambios en el Hero pausado y en Contact con foco, posición y ruta estables. Sin avisos de consola ni solicitudes fallidas en estos recorridos. Las capturas automáticas y la auditoría de axe sí fuerzan las apariciones.
+- **Teclado.** Se comprobaron salto al contenido, Enter, espacio, Escape, Tab y Mayús+Tab. Se mantuvo la cabecera visible para cambiar de tema desde cualquier sección. El menú se cierra al salir de la cabecera para dejar libre el destino. El índice seguía recortando enlaces parcialmente visibles al tabular. Se añadió ajuste horizontal al foco y espacio inferior para los contornos. Se repitieron ambos sentidos a 390, 600 y 601 px. Son ajustes de integración. La cabecera compactable, las rutas y los destinos actuales siguen fuera de 02.
+- **Imágenes.** En `midnight/` y `sand/` de la continuación hay vistas de Contact desde 320 px, del menú, del índice y del selector enfocado a 820 y 1600 px. Ver también `extremos-mcp.json`. Se mantienen en `out/fase02/revision/` las vistas completas anteriores, las de error, 404 y el retrato a 320 y 360 px. El rótulo del retrato provisional aún se superpone a la inicial a esos dos anchos. Se mantiene la revisión de composición en 07.
+
+Al terminar 04B quedaban pendientes la revisión humana, la autorización sobre etiquetas, Projects activo en 404, el retorno a Home desde el pie de VisionOps, la imagen social de la ficha, la comprobación en dispositivos físicos y la publicación con dominio real. Sin ejecución de CI remota, despliegue, commit ni inicio de la Fase 03.
+
+### Ajuste posterior a 04B
+
+**28/12/2026 · Fase 02 pendiente de aprobación.** Lorena indicó que el barrido circular le producía mareo y pidió corregir los tres nombres accesibles.
+
+- **Temas.** Se retiró la apertura circular en ambos sentidos. La página cambia de paleta al pulsar el selector. Solo los iconos intercambian su opacidad durante 200 ms. Con movimiento reducido el cambio es inmediato también en el botón.
+- **Nombres.** La marca empieza por «L.» y conserva nombre y destino. El botón del nudo toma su nombre del texto visible. En movimiento reducido se anuncia «Static artwork» con el motivo como descripción y sin estado pulsado. Al desactivar esa preferencia se recupera la pausa manual. El enlace de VisionOps incluye el destino y los rótulos visibles. El SVG conserva su descripción en la ficha.
+- **Accesibilidad.** Se eliminaron las tres excepciones de axe. Al obtener el nombre del contenido del propio control, la regla `label-content-name-mismatch` puede figurar como no aplicable. Se comprobaron también los nombres calculados por el navegador y la descripción del botón.
+- **Chrome local.** Compilación `khB-cX5awTAruNxCWTfH_`. Se probaron ambos sentidos a 320, 360, 390, 600, 601, 768, 820, 1024, 1440, 1600 y 1920 px. En los 22 cambios se mantuvieron el foco, el área de 44 × 44 px y la distribución de cabecera sin solapamiento ni desbordamiento de página. Se comprobaron los tres estados del arte a 390 px en los dos temas. Evidencias en `out/fase02/ajustes/final/temas-y-nombres.json` y capturas del selector con foco en esa carpeta.
+- **Controles.** Pasaron lint, tipos, contenido, compilación, las 42 pruebas en tres perfiles sin excepciones de axe, formato y `git diff --check`. El informe de esta versión está en `out/fase02/ajustes/final/informe/index.html`. La prueba del nudo comprueba además que la pausa manual sobrevive a activar y desactivar el movimiento reducido.
+- **Límites.** Se revisó el árbol de accesibilidad en Chrome. Quedan sin probar un lector de pantalla real y otros motores. La comodidad del nuevo cambio requiere la valoración personal de Lorena.

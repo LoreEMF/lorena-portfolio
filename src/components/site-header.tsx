@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { navigation } from "@/lib/site";
 import { profile } from "@/content/portfolio";
-import { Arrow } from "./ui/icon";
+import { toggleTheme } from "@/lib/theme";
+import { Arrow, ThemeIcon } from "./ui/icon";
 
 export function SiteHeader({ detail = false }: { detail?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -46,37 +47,59 @@ export function SiteHeader({ detail = false }: { detail?: boolean }) {
     };
   }, [open]);
 
+  const NavLink = detail ? Link : "a";
   const href = (id: string) => (detail ? `/#${id}` : `#${id}`);
   return (
-    <header className={`site-header ${detail ? "site-header-light" : ""}`}>
+    <header
+      className="site-header"
+      onBlur={(event) => {
+        // A sticky menu must not cover the next keyboard destination.
+        if (
+          event.relatedTarget &&
+          !event.currentTarget.contains(event.relatedTarget)
+        ) {
+          setOpen(false);
+        }
+      }}
+    >
       <div className="header-inner container">
         <Link
           href={detail ? "/" : "#home"}
           onClick={() => setOpen(false)}
           className="wordmark"
-          aria-label={`${profile.name} — home`}
         >
           L<span>.</span>
+          <span className="sr-only"> {profile.name} — home</span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map(({ label, id }) => (
-            <a
+            <NavLink
               key={id}
               href={href(id)}
               className={active === id ? "active" : ""}
               aria-current={active === id ? "location" : undefined}
             >
               {label}
-            </a>
+            </NavLink>
           ))}
         </nav>
-        <a
+        <button type="button" className="theme-toggle" onClick={toggleTheme}>
+          <span className="to-sand">
+            <ThemeIcon sun />
+            <span className="sr-only">Switch to Sand</span>
+          </span>
+          <span className="to-midnight">
+            <ThemeIcon />
+            <span className="sr-only">Switch to Midnight</span>
+          </span>
+        </button>
+        <NavLink
           href={href("contact")}
           className="header-contact"
           onClick={() => setOpen(false)}
         >
           Let’s talk <Arrow direction="up-right" />
-        </a>
+        </NavLink>
         <button
           id="menu-toggle"
           className="menu-toggle"
@@ -96,7 +119,7 @@ export function SiteHeader({ detail = false }: { detail?: boolean }) {
         hidden={!open}
       >
         {navigation.map(({ label, id }, index) => (
-          <a
+          <NavLink
             key={id}
             href={href(id)}
             onClick={() => setOpen(false)}
@@ -105,7 +128,7 @@ export function SiteHeader({ detail = false }: { detail?: boolean }) {
             <span>0{index + 1}</span>
             {label}
             <Arrow />
-          </a>
+          </NavLink>
         ))}
       </nav>
     </header>
