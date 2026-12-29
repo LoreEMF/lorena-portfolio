@@ -42,12 +42,23 @@ La selección recoge los proyectos que Lorena quiera destacar, con independencia
 
 ## Ilustraciones y conservación
 
+Las láminas siguen definiendo la composición y el color. Son anteriores a 04A y muestran el medallón antiguo. La tabla identifica los **originales históricos** que se conservan para comparar.
+
 | Tema     | Hero · 1122 × 1402                                                     | Cierre · 1254 × 1254                                                          | Vestuario                                 |
 | -------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------- |
 | Midnight | [Lorena sentada](referencias/home/recursos/midnight-i/lorena-hero.png) | [Lorena en contacto](referencias/home/recursos/midnight-i/lorena-contact.png) | Jersey rosa y pantalón azul oscuro.       |
 | Sand     | [Lorena sentada](referencias/home/recursos/sand-vii/lorena-hero.png)   | [Lorena en contacto](referencias/home/recursos/sand-vii/lorena-contact.png)   | Jersey crema y pantalón marrón chocolate. |
 
-Los cuatro PNG transparentes son los originales de trabajo para 04. Al cambiar de tema deben coincidir rostro, expresión, pelo, gafas, accesorios dorados, postura, manos, calzado claro y apoyos. Mantener los ojos estáticos. Preparar copias optimizadas y comprobar sus contornos y sombras antes de incorporarlas a la web.
+**Personaje definitivo.** Lorena aprobó en 04A su collar de corazón como parte de su identidad visual. La cadena fina de oro se une a ambos lados del colgante, con piedra central facetada y pequeñas piedras engastadas en oro. Conservar rostro, expresión, pelo, gafas, accesorios, postura, manos y apoyos al cambiar de vestuario. Mantener los ojos estáticos.
+
+| Postura y tema   | Maestro de 04A                                                                   | WebP de 04                                                             |
+| ---------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Hero Midnight    | [PNG](referencias/home/recursos/04a-corazon/lorena-hero-midnight-corazon.png)    | [hero-midnight.webp](../public/images/lorena/hero-midnight.webp)       |
+| Hero Sand        | [PNG](referencias/home/recursos/04a-corazon/lorena-hero-sand-corazon.png)        | [hero-sand.webp](../public/images/lorena/hero-sand.webp)               |
+| Contact Midnight | [PNG](referencias/home/recursos/04a-corazon/lorena-contact-midnight-corazon.png) | [contact-midnight.webp](../public/images/lorena/contact-midnight.webp) |
+| Contact Sand     | [PNG](referencias/home/recursos/04a-corazon/lorena-contact-sand-corazon.png)     | [contact-sand.webp](../public/images/lorena/contact-sand.webp)         |
+
+Los cuatro derivados transparentes conservan el lienzo completo. Su integración en Home corresponde a 05 y 06. Consultar los [puntos de apoyo](verification.md#apoyos-para-05-y-06) antes de situarlos.
 
 Las cuatro láminas y los cinco recursos de [referencias de Home](referencias/home/) se copiaron de `out/laminas-03/` respetando sus nombres y subcarpetas. Esta carpeta de documentación permite revisar el diseño sin depender de `out/`, que Git ignora. Conservar los archivos fuente. El HTML de las exploraciones y 02B son estudios anteriores. Las nuevas exploraciones autorizadas se harán solo en Midnight, reutilizando ilustraciones, fuentes locales, HTML/CSS, SVG y Chrome con Playwright. Si Lorena pide una imagen, entregar un único PNG nuevo.
 

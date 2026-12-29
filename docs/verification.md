@@ -285,3 +285,42 @@ Las evidencias locales se guardan en `out/fase03/05B/`. El informe original de 0
 - **Revisión local.** Playwright MCP indicó sesión ocupada. Se usó Playwright 1.64.1 con Chrome 159.0.8154.113 aislado. Midnight y Sand a 390, 759, 760, 820, 1280 y 1440 px, distribuyendo ratón, teclado, tacto emulado y movimiento reducido. Las cinco rutas regresaron tres veces a 0 px a 1280 × 560 y 390 × 490. Los dos enlaces de Home, Skills, los nueve destinos del índice y «Skip to content» funcionaron al repetir. Se comprobó Ctrl+clic y la recarga de la selección. Sin errores de consola o hidratación ni desbordamiento horizontal en estos recorridos.
 
 **Límites.** Antes y después de 05C se reprodujo el caso independiente de escribir `#top` manualmente sobre Home abierta, seguir un enlace ordinario a Projects y pulsar Atrás. La URL volvió a Home con Projects aún en pantalla. Con acceso directo o enlace interno se recuperó Home. La revisión de la entrada manual queda en 11. Sin otros motores, lector de pantalla, dispositivos físicos, CI ni despliegue. Informe y evidencias locales en `out/fase03/05C/INFORME.md`.
+
+**Cierre posterior.** Lorena aprobó 03 con las correcciones 05B y 05C en `4c65a37`. La revisión pendiente en la entrada anterior quedó completada.
+
+## Fase 04
+
+**29/12/2026 · Preparación de recursos sobre `4c65a37` en `redesign`. Pendiente de supervisión y aprobación de Lorena.** Se examinaron las [cuatro láminas](design-vision.md#referencias-de-home), los cuatro PNG anteriores, los aprobados por Lorena en 04A y sus [derivados](design-vision.md#ilustraciones-y-conservación). Las copias en `docs/referencias/home/recursos/04a-corazon/` son idénticas byte por byte y por SHA-256 a `out/fase04A/`. Frente a los personajes anteriores solo cambió el RGB en la zona del collar.
+
+| Postura y tema   | Píxeles     | PNG en bytes | WebP en bytes | Píxeles con alfa parcial |
+| ---------------- | ----------- | -----------: | ------------: | -----------------------: |
+| Hero Midnight    | 1122 × 1402 |    1 506 952 |       769 222 |                  575 731 |
+| Hero Sand        | 1122 × 1402 |    1 450 054 |       754 146 |                  563 360 |
+| Contact Midnight | 1254 × 1254 |    2 537 168 |     1 298 516 |                  936 284 |
+| Contact Sand     | 1254 × 1254 |    2 420 318 |     1 282 818 |                  929 811 |
+
+Sharp 0.35.6 y libwebp 1.6.0, esfuerzo 6 y calidad de alfa 100. Frente a WebP de calidad 90, 95 y 98 con `smartSubsample`, se eligió **WebP sin pérdida** para conservar el contraste del oro y los destellos de la piedra. De 7 914 492 a 4 104 702 bytes en total, un 48,14 % menos. Sin reescalado, recorte ni fondo añadido. Sharp decodificó sRGB sin perfil ICC, con alfa idéntico en cada píxel y cambios RGB solo donde el alfa vale cero.
+
+Playwright MCP en visor aislado con Chrome. Fondos Midnight y Sand, cuadrícula, ampliaciones, superposición y cambio directo a tamaño nativo y a 1600, 820 y 390 px. Densidades 1× y 2× en escritorio y tablet, 1× y 3× en móvil. Sin recortes ni halos nuevos. En Canvas, alfa nativo idéntico y diferencias de hasta 1 nivel RGB sobre 255 al componer a tamaño nativo y 2 al escalar. A 390 px el corazón mide aproximadamente 3 px CSS en cada postura. Las facetas se distinguen mejor al ampliar.
+
+### Apoyos para 05 y 06
+
+Coordenadas orientativas (x, y) en el lienzo completo desde arriba a la izquierda. Se eligieron zonas visualmente y se midió el borde inferior con alfa ≥ 128. La pinza es una estimación del hueco entre dedos. Los porcentajes se calculan sobre el ancho y el alto de Midnight.
+
+| Referencia                    | Midnight en px | Sand en px | x, y en %     |
+| ----------------------------- | -------------- | ---------- | ------------- |
+| Hero · palma                  | 180, 797       | 180, 797   | 16,04 · 56,85 |
+| Hero · asiento                | 600, 823       | 600, 822   | 53,48 · 58,70 |
+| Hero · índice                 | 1065, 808      | 1067, 807  | 94,92 · 57,63 |
+| Hero · pie a la izquierda     | 140, 1208      | 140, 1208  | 12,48 · 86,16 |
+| Hero · pie inferior           | 423, 1388      | 424, 1388  | 37,70 · 99,00 |
+| Contact · antebrazo           | 330, 1212      | 330, 1211  | 26,32 · 96,65 |
+| Contact · base de la manga    | 480, 1202      | 480, 1201  | 38,28 · 95,85 |
+| Contact · dedos inferiores    | 805, 1225      | 805, 1224  | 64,19 · 97,69 |
+| Contact · pinza para el botón | 1175, 651      | 1175, 651  | 93,70 · 51,91 |
+
+La intersección sobre la unión de las siluetas con alfa ≥ 128 alcanza el 96,83 % en Hero y el 98,28 % en Contact. Las variaciones en rizos, manga e índice proceden de los maestros. Mantener la misma caja por postura. Las láminas sugieren anchos de 506, 350 y 211 px para Hero y 340, 259 y 190 px para Contact, respectivamente. Faltan la validación con la curva, el botón y el pie, además de la carga adaptable por tema.
+
+### Controles de 04
+
+Node 22.24.0 de fnm y npm 10.9.9. Lint, tipos, contenido, compilación de 11/11 salidas y **108/108** pruebas en Chrome, 36 por perfil. Se usó permiso local ante `spawn EPERM` en la compilación y Chrome. En 3000 libre, con reutilización desactivada, los HTML de cinco páginas coincidieron con la compilación `7fbNn34pbR3eKdoeUenev` durante las pruebas. Las cuatro [rutas públicas](architecture.md#ilustraciones-preparadas-en-04) devolvieron 200, `image/webp`, dimensiones y SHA-256 correctos, con decodificación satisfactoria. Las capturas de Home con movimiento reducido a 390, 820 y 1600 px en ambos temas coincidieron píxel a píxel con la compilación anterior. Sin cambios en la aplicación. Informe y evidencias en `out/fase04/`, excluido de Git.

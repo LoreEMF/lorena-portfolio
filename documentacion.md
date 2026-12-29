@@ -107,6 +107,7 @@ lorena-portfolio/
 │       └── theme.ts               Lectura inicial y cambio de tema
 ├── scripts/check-content.ts      Validación de los datos configurados
 ├── tests/portfolio.spec.ts        Pruebas en navegador
+├── public/images/lorena/          Cuatro WebP transparentes de Hero y cierre
 ├── docs/referencias/home/         Láminas e ilustraciones aprobadas de Home
 ├── docs/verification.md           Registro de verificaciones anteriores
 ├── package.json                  Dependencias y comandos disponibles
@@ -116,7 +117,7 @@ lorena-portfolio/
 └── diseño_porfolio_ideal.png      Panel original de inspiración
 ```
 
-La carpeta `public/` **todavía no existe** en la estructura revisada. Se creará cuando añadas recursos como el CV, una foto, un vídeo o copias optimizadas de las ilustraciones. Los gráficos que ves hoy se dibujan mediante código y las fuentes proceden de los paquetes locales de Fontsource. Los originales `personaje_lorena_dia.png` y `personaje_lorena_noche.png` están en la raíz y se conservan sin cambios.
+Next.js sirve los archivos de `public/` desde la raíz de la web. Por ejemplo, `public/images/lorena/hero-midnight.webp` se puede abrir en `/images/lorena/hero-midnight.webp`. Home sigue mostrando el arte dibujado mediante código. Los [PNG maestros con collar](docs/design-vision.md#ilustraciones-y-conservación) permiten volver a crear los WebP. Los originales de día y noche siguen en la raíz y las fuentes proceden de los paquetes locales de Fontsource.
 
 ## 3. El archivo principal de contenido: `src/content/portfolio.ts`
 

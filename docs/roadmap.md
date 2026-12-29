@@ -99,14 +99,18 @@ En cada prompt indicar rol, objetivo, estado previo, referencias, skills y MCP p
 - **Cabecera durante el desplazamiento** · Implementar la [cabecera aprobada](design-system.md#cabecera-y-navegación). Comprobar la compactación en escritorio, los enlaces estables y el menú compacto en móvil. El selector debe seguir disponible y la cabecera debe dejar visibles las anclas y el foco. Confirmar los destinos de las acciones del Hero.
 - **Resultado esperado** · Páginas navegables y pruebas alineadas. Quedan fuera el diseño final de cada módulo y la creación de contenido.
 
+## Fase 04A. Collar de corazón
+
+Lorena aprobó primero Contact Midnight y después los cuatro PNG independientes con su collar de corazón. Se conservan las versiones anteriores y las láminas de composición. Los [maestros definitivos](design-vision.md#ilustraciones-y-conservación) proceden de `out/fase04A/`. Etapa creativa completada y aprobada antes de 04.
+
 ## Fase 04. Preparación de ilustraciones de Lorena
 
 **Objetivo y alcance** · Preparar para 05 y 06 las cuatro [ilustraciones de Hero y cierre](design-vision.md#ilustraciones-y-conservación) de Midnight y Sand.
 
-- **Tareas y archivos** · Leer los PNG transparentes en las subcarpetas `midnight-i/` y `sand-vii/` de `docs/referencias/home/recursos/`. Generar únicamente los derivados de producción autorizados en `public/`. Mantener intactos el panel, los personajes originales de la raíz, las referencias y los estudios.
-- **Skills y MCP recomendados** · `ui-design` y `frontend-review`. Playwright MCP si hay una vista local autorizada donde comparar las copias.
-- **Comprobaciones y aceptación** · Medir peso y resolución. Revisar transparencia, contornos y sombras sobre ambos fondos. Superponer cada par y verificar rostro, expresión, pelo, gafas, manos y apoyos. En el Hero comprobar también pies y posición del índice. En el cierre validar el contacto con el botón y la línea del pie.
-- **Resultado esperado** · Dos pares optimizados sin saltos al cambiar de tema. Quedan fuera regeneración de personajes, animación de ojos y montaje de Home.
+- **Tareas y archivos** · Conservar los cuatro PNG de 04A en `docs/referencias/home/recursos/04a-corazon/`, verificar SHA-256 y generar únicamente cuatro WebP en `public/images/lorena/`. Preservar el panel, originales, referencias y estudios.
+- **Skills y MCP** · `ui-design` y `frontend-review`. Context7 para Sharp y Next.js. Playwright MCP en un visor aislado.
+- **Comprobaciones y aceptación** · Comparar peso, resolución, alfa, collar, rostro, manos, ropa, contornos y sombras. Superponer y alternar los temas. Medir apoyos, índice, pies y dedos. Verificar las rutas sobre una compilación nueva y conservar la interfaz.
+- **Resultado** · [Recursos preparados para supervisión](verification.md#fase-04). El contacto con la curva, el botón y la línea del pie se validará en 05 y 06. Se mantienen los ojos estáticos y las ilustraciones originales.
 
 ## Fase 05. Hero
 

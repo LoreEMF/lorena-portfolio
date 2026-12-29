@@ -37,7 +37,20 @@ Las páginas y el layout son componentes de servidor. Preparan el contenido y lo
 - Cada Canvas observa únicamente los cambios de `data-theme` mediante `MutationObserver`. Lee las variables al montar y al cambiar de tema. Prepara los degradados de las líneas cuando cambia el tamaño o la paleta. Al repintar limpia todos los píxeles físicos, incluidos los redondeos por densidad fraccionaria. El tiempo y el suavizado del puntero avanzan solo durante la animación. El cambio de tema puede producir un dibujo puntual con el nudo detenido.
 - Conservar el bucle mediante `requestAnimationFrame` y referencias, sin actualizar estado React por fotograma. Respetar pausa manual y movimiento reducido. Detener la animación fuera de pantalla y en pestañas ocultas. Al desmontar, cancelar fotogramas, desconectar observadores de tamaño y visibilidad y retirar escuchas. Verificarlo también al cambiar de ruta o tema.
 - [PortraitStudy](../src/components/art/portrait-study.tsx) muestra un marcador geométrico mientras falte foto. [VisionScene](../src/components/art/vision-scene.tsx) dibuja el almacén SVG con aviso de ilustración. Un vídeo real necesita archivo y pista en inglés, como explica el [manual](../documentacion.md).
-- Los tres originales de la raíz y las [referencias de Home](design-vision.md#referencias-de-home) quedan fuera de la interfaz. `public/` aún no existe. En 04 se prepararán derivados optimizados de los cuatro PNG transparentes, manteniendo los originales intactos. Las fuentes tipográficas se sirven localmente desde Fontsource.
+- Los tres originales de la raíz y las [referencias de Home](design-vision.md#referencias-de-home) quedan fuera de la interfaz. Las fuentes tipográficas se sirven localmente desde Fontsource.
+
+### Ilustraciones preparadas en 04
+
+Los [cuatro maestros con collar](referencias/home/recursos/04a-corazon/) son copias exactas de los PNG aprobados en `out/fase04A/`, verificadas mediante SHA-256. Para futuras conversiones partir de los maestros. Conservar también los originales anteriores en `midnight-i/` y `sand-vii/`. El [inventario visual](design-vision.md#ilustraciones-y-conservación) enlaza cada pareja.
+
+Next.js sirve los WebP sin pérdida de [public/images/lorena/](../public/images/lorena/) desde la raíz. Ninguna página los solicita todavía.
+
+| Lienzo               | Midnight                               | Sand                               |
+| -------------------- | -------------------------------------- | ---------------------------------- |
+| Hero · 1122 × 1402   | `/images/lorena/hero-midnight.webp`    | `/images/lorena/hero-sand.webp`    |
+| Cierre · 1254 × 1254 | `/images/lorena/contact-midnight.webp` | `/images/lorena/contact-sand.webp` |
+
+En 05 y 06 reservar la misma caja por postura, sin recortar los márgenes. Usar [el tema del documento](#gestión-del-tema) desde la primera pintura. Contrastar la entrega directa con `next/image` y `sizes` según el ancho real, revisando el collar tras la recodificación y las solicitudes de red de cada tema. Ver [mediciones y apoyos](verification.md#fase-04).
 
 ## Arquitectura objetivo
 

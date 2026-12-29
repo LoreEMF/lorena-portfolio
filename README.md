@@ -54,7 +54,7 @@ Los resultados ejecutados y sus límites se documentan en [docs/verification.md]
 
 ## Editar contenido
 
-El contenido personal y los proyectos se configuran en [src/content/portfolio.ts](src/content/portfolio.ts). Las rutas bajo `public/` son ejemplos de ubicación para cuando se incorporen los archivos reales.
+El contenido personal y los proyectos se configuran en [src/content/portfolio.ts](src/content/portfolio.ts). Las rutas de foto y CV son ejemplos de ubicación para cuando se incorporen los archivos reales.
 
 - `profile` reúne nombre, presentación, formación, correo y perfiles profesionales.
 - `profile.portrait` indica la ruta de una foto real, por ejemplo `/images/portrait.webp`. Añade el archivo a `public/images/`.
@@ -63,7 +63,7 @@ El contenido personal y los proyectos se configuran en [src/content/portfolio.ts
 - `projects` recoge proyectos reales, capacidades implementadas y previstas, materiales, decisiones y enlaces.
 - `pendingContent` enumera la información que falta completar.
 
-Los valores `null` permiten omitir un dato o mostrar un aviso. El correo ya está activo. LinkedIn, GitHub y CV solo se convierten en enlaces cuando hay datos reales. El retrato provisional es un estudio geométrico. Los personajes de pie de la raíz se conservan como originales. Los [recursos aprobados de Hero y cierre](docs/design-vision.md#ilustraciones-y-conservación) están en la documentación y aún no se muestran en la web.
+Los valores `null` permiten omitir un dato o mostrar un aviso. El correo ya está activo. LinkedIn, GitHub y CV solo se convierten en enlaces cuando hay datos reales. El retrato provisional es un estudio geométrico. Los personajes de pie de la raíz se conservan como originales. Los [maestros de Hero y cierre](docs/design-vision.md#ilustraciones-y-conservación) se conservan en la documentación. Sus cuatro WebP están en [public/images/lorena/](public/images/lorena/) y siguen pendientes de integración en Home.
 
 `npm run check:content` valida enlaces externos HTTPS, slugs únicos, rutas de archivos, existencia de la pista de vídeo y duplicados literales entre funcionalidades implementadas y previstas. La veracidad de las afirmaciones requiere revisión editorial.
 
