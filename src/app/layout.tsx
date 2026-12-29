@@ -1,9 +1,15 @@
+import { SectionLink } from "@/components/section-link";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { RevealController } from "@/components/reveal";
+import { projects } from "@/content/portfolio";
 import { themeScript } from "@/lib/theme";
 import {
   displayName,
   getSiteUrl,
+  legacyBookmarkScript,
   portfolioTitle,
   siteDescription,
 } from "@/lib/site";
@@ -85,17 +91,24 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="midnight"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${serif.variable} ${sans.variable} ${mono.variable}`}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: legacyBookmarkScript }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>
-        <a className="skip-link" href="#main-content">
+      <body id="top" tabIndex={-1}>
+        <SectionLink className="skip-link" href="#main-content">
           Skip to content
-        </a>
+        </SectionLink>
+        <SiteHeader
+          projectPaths={projects.map(({ slug }) => `/projects/${slug}`)}
+        />
+        <RevealController />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

@@ -1,10 +1,10 @@
 type Props = {
   className?: string;
-  direction?: "right" | "up-right" | "down" | "left";
+  direction?: "right" | "up-right" | "up" | "down" | "left";
 };
 
 export function Arrow({ className = "", direction = "right" }: Props) {
-  const rotations = { right: 0, "up-right": -45, down: 90, left: 180 };
+  const rotations = { right: 0, "up-right": -45, up: -90, down: 90, left: 180 };
   return (
     <svg
       className={`arrow ${className}`}

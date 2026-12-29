@@ -9,7 +9,7 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   return (
-    <main id="main-content" className="error-page">
+    <main id="main-content" tabIndex={-1} className="error-page">
       <div className="container">
         <span className="eyebrow text-pink">AN UNEXPECTED INTERRUPTION</span>
         <h1>

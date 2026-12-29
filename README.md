@@ -2,9 +2,9 @@
 
 Porfolio personal de Lorena Elena Mohanu sobre ciencia de datos, inteligencia artificial y creatividad. La web está en inglés y utiliza Next.js App Router, React, TypeScript estricto, Tailwind CSS, CSS personalizado y Canvas. Está pensada para desplegarse en Vercel sin backend propio ni base de datos.
 
-**Hoy** se navega por anclas entre Home, About, Selected Work, Skills y Contact en `/`. VisionOps tiene su propia ficha en `/projects/visionops`. La portada muestra el eslogan y arte generativo. La primera visita empieza en Midnight. El botón de la cabecera alterna entre Midnight y Sand en toda la web y recuerda la elección si el navegador permite guardarla.
+**Hoy** la navegación conecta `/`, `/about`, `/projects` y `/contact`. Las herramientas están en `/about#skills`. «View my work» lleva a `/#selected-projects` y «View projects» a la galería. VisionOps tiene su propia ficha en `/projects/visionops`. La portada muestra el eslogan y arte generativo. La primera visita empieza en Midnight. El botón de la cabecera alterna entre Midnight y Sand en toda la web y recuerda la elección si el navegador permite guardarla.
 
-**La composición de Home tiene un [diseño aprobado](docs/design-vision.md#referencias-de-home) pendiente de implementación.** El nombre y Lorena sentada sobre una curva rosa encabezan la presentación. La curva conduce a «Selected projects». Con VisionOps como única selección habrá una tarjeta estática. About Me, Projects y Contact tendrán páginas propias. El nudo matemático pasará a Education.
+**La composición de Home tiene un [diseño aprobado](docs/design-vision.md#referencias-de-home) pendiente de implementación.** El nombre y Lorena sentada sobre una curva rosa encabezan la presentación. La curva conduce a «Selected projects». Con VisionOps como única selección habrá una tarjeta estática. El nudo matemático pasará a Education.
 
 ## Índice de documentación
 
@@ -91,7 +91,8 @@ El almacén es una ilustración conceptual. Conserva el rótulo «Illustration �
 - Menos curvas y muestras en superficies pequeñas.
 - Pausa cuando el arte sale del viewport o se oculta la pestaña.
 - `prefers-reduced-motion` produce una composición estática y minimiza las transiciones.
-- Control de pausa en la portada y composición generativa estática en contacto.
+- Control de pausa en la portada y composición generativa estática en la invitación final de Home.
+- Cabecera compartida y compactable desde 760 px con tamaño de texto predeterminado. Por debajo, menú de cuatro enlaces y selector siempre visible. «Back to top» mantiene la página actual.
 - Enlace para saltar al contenido y menú con cierre mediante Escape o al salir de la cabecera con Tab. Quedan [incidencias de accesibilidad](PROJECT_STATUS.md#problemas-pendientes).
 
 ## Estructura
@@ -99,8 +100,11 @@ El almacén es una ilustración conceptual. Conserva el rótulo «Illustration �
 ```text
 src/
   app/                    Páginas, estilos, SEO, Open Graph, sitemap y errores
+    about/, projects/, contact/  Páginas independientes
     projects/[slug]/      Ficha técnica generada desde los datos
   components/
+    project-list.tsx      Tarjetas compartidas por Home y Projects
+    section-link.tsx      Enlaces con ancla, historial y foco
     art/                  Canvas y visualizaciones SVG
     ui/                   Primitivas gráficas
   content/portfolio.ts    Contenido editable y pendientes
@@ -119,7 +123,7 @@ Para una publicación futura autorizada, comprueba el repositorio previsto antes
 
 Configura **`NEXT_PUBLIC_SITE_URL`** con la URL pública real antes del build. Copia `.env.example` a `.env.local` para configurarla localmente. No introduzcas un dominio ficticio.
 
-Con una URL real se generan enlaces canónicos y sitemap. Sin ella, el sitemap está vacío, se omiten las canónicas y las imágenes sociales usan una base local. Hay favicon, `/robots.txt` y una imagen Open Graph general en `/opengraph-image`. Está pendiente la imagen social en la ficha de VisionOps.
+Con una URL real se generan enlaces canónicos y un sitemap con las cuatro páginas principales y las fichas reales. Sin ella, el sitemap está vacío, se omiten las canónicas y las imágenes sociales usan una base local. Hay favicon, `/robots.txt` y una imagen Open Graph general en `/opengraph-image`. Está pendiente la imagen social en la ficha de VisionOps.
 
 Consulta los [materiales pendientes](PROJECT_STATUS.md#contenido-por-completar) antes de preparar la publicación.
 

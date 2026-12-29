@@ -2,7 +2,7 @@
 
 Esta guía explica cómo ver el portfolio en tu ordenador, dónde está su contenido y qué archivos cambiar según lo que quieras hacer.
 
-**Esta guía describe la web actual.** Para retomar el trabajo con Codex, empieza por el [estado del proyecto](PROJECT_STATUS.md) y la [hoja de ruta](docs/roadmap.md). La [dirección creativa](docs/design-vision.md) explica el futuro Hero con Lorena y el traslado del arte a Education. El [sistema visual](docs/design-system.md) describe los temas globales y la [arquitectura](docs/architecture.md) compara las anclas de hoy con las páginas previstas.
+**Esta guía describe la web actual.** Para retomar el trabajo con Codex, empieza por el [estado del proyecto](PROJECT_STATUS.md) y la [hoja de ruta](docs/roadmap.md). La [dirección creativa](docs/design-vision.md) explica el futuro Hero con Lorena y el traslado del arte a Education. El [sistema visual](docs/design-system.md) describe los temas globales y la [arquitectura](docs/architecture.md) explica las páginas y anclas de la web.
 
 ## 1. Ver el portfolio en local
 
@@ -59,17 +59,17 @@ Para trabajar en local puedes dejar `NEXT_PUBLIC_SITE_URL` sin configurar. No ne
 
 ### Qué páginas puedes abrir
 
-| Dirección local                            | Qué muestra                                      |
-| ------------------------------------------ | ------------------------------------------------ |
-| `http://localhost:3000/`                   | La página principal completa.                    |
-| `http://localhost:3000/#home`              | La portada, con el arte generativo.              |
-| `http://localhost:3000/#about`             | La presentación personal.                        |
-| `http://localhost:3000/#projects`          | Las tarjetas de proyectos, bajo “Selected work”. |
-| `http://localhost:3000/#skills`            | Las habilidades y herramientas.                  |
-| `http://localhost:3000/#contact`           | Los canales de contacto y el CV.                 |
-| `http://localhost:3000/projects/visionops` | La ficha de VisionOps.                           |
+| Dirección local                            | Qué muestra                                                |
+| ------------------------------------------ | ---------------------------------------------------------- |
+| `http://localhost:3000/`                   | Eslogan, nudo animado, selección e invitación a contactar. |
+| `http://localhost:3000/#selected-projects` | Selección de Home.                                         |
+| `http://localhost:3000/about`              | Presentación, formación, retrato provisional y valores.    |
+| `http://localhost:3000/about#skills`       | Herramientas, dentro de About Me.                          |
+| `http://localhost:3000/projects`           | Galería de proyectos reales.                               |
+| `http://localhost:3000/projects/visionops` | Ficha de VisionOps con su índice.                          |
+| `http://localhost:3000/contact`            | Correo y canales pendientes.                               |
 
-Home, About, Projects, Skills y Contact son **secciones de una misma página**, conectadas mediante anclas como `#about`. Las fichas de proyectos sí tienen una página independiente.
+La parte anterior a `#` identifica una página. El **fragmento** que sigue identifica un lugar de esa página. Así, «About» sigue subrayado al consultar Skills. Puedes volver a la página anterior con Atrás. «Back to top» te lleva arriba en la misma página. La firma y L. vuelven a Home. Los [marcadores antiguos](docs/architecture.md#migración-de-la-navegación) tienen equivalencias.
 
 La primera visita empieza en **Midnight**. Pulsa el sol de la cabecera para pasar a **Sand** y la luna para volver a Midnight. El botón funciona también con Enter o espacio. Comprueba el cambio al abrir VisionOps y al recargar. El navegador guarda la preferencia por origen, de modo que usar otro puerto o cambiar entre `localhost` y `127.0.0.1` puede mostrar una elección distinta.
 
@@ -87,6 +87,9 @@ lorena-portfolio/
 │   ├── content/portfolio.ts       Datos personales, habilidades y proyectos
 │   ├── app/
 │   │   ├── page.tsx               Página principal y sus secciones
+│   │   ├── about/page.tsx         Presentación y herramientas
+│   │   ├── projects/page.tsx      Galería
+│   │   ├── contact/page.tsx       Contacto
 │   │   ├── layout.tsx             Estructura común, fuentes y metadatos
 │   │   ├── globals.css            Estilos de todo el portfolio
 │   │   ├── projects/[slug]/page.tsx  Plantilla de ficha de proyecto
@@ -94,6 +97,8 @@ lorena-portfolio/
 │   ├── components/
 │   │   ├── art/                  Arte generativo e ilustraciones
 │   │   ├── ui/icon.tsx            Iconos reutilizables
+│   │   ├── project-list.tsx       Tarjetas reutilizadas
+│   │   ├── section-link.tsx       Anclas internas y foco
 │   │   ├── site-header.tsx        Cabecera y navegación
 │   │   ├── site-footer.tsx        Pie de página
 │   │   └── reveal.tsx             Aparición de elementos al hacer scroll
@@ -140,7 +145,7 @@ El orden de la lista determina el orden de presentación. Una categoría con `to
 
 ### `Project` y `projects`: proyectos y fichas
 
-`Project` define los campos que debe tener un proyecto. `projects` es la lista de proyectos reales: actualmente contiene VisionOps. La página principal utiliza esa lista para construir las tarjetas y la plantilla de detalle utiliza los mismos datos para generar las fichas.
+`Project` define los campos que debe tener un proyecto. `projects` es la lista de proyectos reales: actualmente contiene VisionOps. Home y Projects utilizan esa lista para construir las tarjetas y la plantilla de detalle utiliza los mismos datos para generar las fichas.
 
 | Campos                                                    | Para qué sirven                                                                                                                 |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -169,25 +174,28 @@ Es una lista para recordar qué datos o materiales faltan. La utiliza `npm run c
 
 ## 4. Archivos que construyen lo que ves
 
-| Archivo                                                                                          | Qué hay dentro y cuándo tocarlo                                                                                                                                          |
-| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [src/app/page.tsx](src/app/page.tsx)                                                             | Monta la portada, About, proyectos, habilidades y contacto. Aquí están el orden de las secciones y varios titulares y textos editoriales escritos directamente en JSX.   |
-| [src/app/projects/[slug]/page.tsx](src/app/projects/[slug]/page.tsx)                             | Plantilla común de las fichas. Busca el proyecto por `slug`, genera sus metadatos y muestra sus apartados. No hace falta crear otro archivo de página por cada proyecto. |
-| [src/app/layout.tsx](src/app/layout.tsx)                                                         | Envuelve todas las páginas. Configura el idioma inglés, las fuentes locales, los metadatos generales y el enlace para saltar al contenido.                               |
-| [src/app/globals.css](src/app/globals.css)                                                       | Paleta, tipografías aplicadas, espaciados, botones, rejillas, adaptación móvil, foco visible y movimiento reducido. Buena parte del diseño está aquí.                    |
-| [src/components/site-header.tsx](src/components/site-header.tsx)                                 | Logotipo tipográfico, enlaces, sección activa, selector de tema y menú móvil con soporte de teclado.                                                                     |
-| [src/lib/theme.ts](src/lib/theme.ts)                                                             | Lee `portfolio-theme` antes de pintar la página y guarda la elección en `localStorage`. Si está bloqueado, la elección dura mientras siga abierto el documento.          |
-| [src/components/site-footer.tsx](src/components/site-footer.tsx)                                 | Firma, texto del pie y enlace para volver arriba.                                                                                                                        |
-| [src/components/reveal.tsx](src/components/reveal.tsx)                                           | Detecta los elementos con `data-reveal` y activa su aparición al entrar en pantalla.                                                                                     |
-| [src/components/art/generative-field.tsx](src/components/art/generative-field.tsx)               | Dibuja el arte paramétrico en Canvas y controla su animación, interacción y pausa.                                                                                       |
-| [src/components/art/portrait-study.tsx](src/components/art/portrait-study.tsx)                   | Muestra la foto de `profile.portrait`, si existe, o la composición geométrica marcada como retrato pendiente.                                                            |
-| [src/components/art/project-visual.tsx](src/components/art/project-visual.tsx)                   | Elige la ilustración según `project.visual`. Es el punto de entrada para incorporar otra visualización.                                                                  |
-| [src/components/art/vision-scene.tsx](src/components/art/vision-scene.tsx)                       | Ilustración SVG del almacén de VisionOps y su aviso de que no es una salida real del proyecto.                                                                           |
-| [src/components/ui/icon.tsx](src/components/ui/icon.tsx)                                         | Flechas, formas y otros iconos reutilizados en la interfaz.                                                                                                              |
-| [src/lib/site.ts](src/lib/site.ts)                                                               | Lista de navegación, nombre que se muestra, título y descripción generales, y lectura de `NEXT_PUBLIC_SITE_URL`.                                                         |
-| [src/app/not-found.tsx](src/app/not-found.tsx), [src/app/error.tsx](src/app/error.tsx)           | Pantallas para páginas inexistentes y errores de ejecución.                                                                                                              |
-| [src/app/opengraph-image.tsx](src/app/opengraph-image.tsx), [src/app/icon.svg](src/app/icon.svg) | Imagen social generada con código e icono de la web.                                                                                                                     |
-| [src/app/sitemap.ts](src/app/sitemap.ts), [src/app/robots.ts](src/app/robots.ts)                 | Rutas para buscadores. El sitemap necesita la URL pública real del sitio.                                                                                                |
+| Archivo                                                                                                      | Qué hay dentro y cuándo tocarlo                                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [src/app/page.tsx](src/app/page.tsx)                                                                         | Monta el Hero, la selección y la invitación a contactar.                                                                                                                 |
+| [About](src/app/about/page.tsx), [Projects](src/app/projects/page.tsx) y [Contact](src/app/contact/page.tsx) | Organizan el contenido de cada ruta y declaran sus metadatos.                                                                                                            |
+| [ProjectList](src/components/project-list.tsx)                                                               | Reutiliza los datos y la misma tarjeta en la portada y en la galería.                                                                                                    |
+| [SectionLink](src/components/section-link.tsx)                                                               | Salta al contenido, a una sección o al inicio de la página y conserva el historial de Next.js.                                                                           |
+| [src/app/projects/[slug]/page.tsx](src/app/projects/[slug]/page.tsx)                                         | Plantilla común de las fichas. Busca el proyecto por `slug`, genera sus metadatos y muestra sus apartados. No hace falta crear otro archivo de página por cada proyecto. |
+| [src/app/layout.tsx](src/app/layout.tsx)                                                                     | Comparte cabecera y pie en todas las páginas. Configura el idioma inglés, las fuentes locales, los metadatos generales y el enlace para saltar al contenido.             |
+| [src/app/globals.css](src/app/globals.css)                                                                   | Paleta, tipografías aplicadas, espaciados, botones, rejillas, adaptación móvil, foco visible y movimiento reducido. Buena parte del diseño está aquí.                    |
+| [src/components/site-header.tsx](src/components/site-header.tsx)                                             | Logotipo tipográfico, enlaces, ruta activa, compactación, selector de tema y menú móvil con soporte de teclado.                                                          |
+| [src/lib/theme.ts](src/lib/theme.ts)                                                                         | Lee `portfolio-theme` antes de pintar la página y guarda la elección en `localStorage`. Si está bloqueado, la elección dura mientras siga abierto el documento.          |
+| [src/components/site-footer.tsx](src/components/site-footer.tsx)                                             | Firma, texto del pie y enlace para volver arriba.                                                                                                                        |
+| [src/components/reveal.tsx](src/components/reveal.tsx)                                                       | En cada ruta detecta los elementos con `data-reveal` y activa su aparición al entrar en pantalla.                                                                        |
+| [src/components/art/generative-field.tsx](src/components/art/generative-field.tsx)                           | Dibuja el arte paramétrico en Canvas y controla su animación, interacción y pausa.                                                                                       |
+| [src/components/art/portrait-study.tsx](src/components/art/portrait-study.tsx)                               | Muestra la foto de `profile.portrait`, si existe, o la composición geométrica marcada como retrato pendiente.                                                            |
+| [src/components/art/project-visual.tsx](src/components/art/project-visual.tsx)                               | Elige la ilustración según `project.visual`. Es el punto de entrada para incorporar otra visualización.                                                                  |
+| [src/components/art/vision-scene.tsx](src/components/art/vision-scene.tsx)                                   | Ilustración SVG del almacén de VisionOps y su aviso de que no es una salida real del proyecto.                                                                           |
+| [src/components/ui/icon.tsx](src/components/ui/icon.tsx)                                                     | Flechas, formas y otros iconos reutilizados en la interfaz.                                                                                                              |
+| [src/lib/site.ts](src/lib/site.ts)                                                                           | Lista de navegación, nombre que se muestra, título y descripción generales, y lectura de `NEXT_PUBLIC_SITE_URL`.                                                         |
+| [src/app/not-found.tsx](src/app/not-found.tsx), [src/app/error.tsx](src/app/error.tsx)                       | Pantallas para páginas inexistentes y errores de ejecución.                                                                                                              |
+| [src/app/opengraph-image.tsx](src/app/opengraph-image.tsx), [src/app/icon.svg](src/app/icon.svg)             | Imagen social generada con código e icono de la web.                                                                                                                     |
+| [src/app/sitemap.ts](src/app/sitemap.ts), [src/app/robots.ts](src/app/robots.ts)                             | Rutas para buscadores. El sitemap necesita la URL pública real del sitio.                                                                                                |
 
 Los datos personales se centralizan en `portfolio.ts`, pero **no todos los textos visibles salen de ese archivo**. Por ejemplo, “Turning data into meaningful impact” está en `src/app/page.tsx`. Para localizar un texto editorial, usa la búsqueda global de tu editor.
 
@@ -200,7 +208,7 @@ Para comparar la web con el diseño aprobado, abre las [láminas de Home](docs/d
 Este componente dibuja un nudo paramétrico con curvas y puntos, proyectado sobre Canvas 2D. No necesita una imagen o un vídeo externo.
 
 - `variant="hero"` es la variante de portada: animada, con respuesta al puntero y botón de pausa.
-- `variant="contact"` es la composición estática de contacto.
+- `variant="contact"` es la composición estática del cierre de Home.
 - Las fórmulas y la función `draw` controlan la forma. `globals.css` define la paleta, el espacio y las etiquetas. Al cambiar de tema, ambos dibujos leen los nuevos colores y el nudo pausado conserva su posición.
 - La animación tiene un límite de 30 fps, densidad de píxel máxima de 1.5 y menos detalle en superficies pequeñas. Se detiene fuera de pantalla y al ocultar la pestaña, y respeta la preferencia de movimiento reducido.
 
@@ -208,16 +216,16 @@ Si lo modificas, conserva esas condiciones y evita actualizar el estado de React
 
 ## 5. Cambios habituales
 
-| Quiero…                                                  | Dónde hacerlo                                                                                    |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Cambiar mi presentación, disponibilidad o contacto       | `profile` en `src/content/portfolio.ts`.                                                         |
-| Cambiar un titular o el orden de las secciones de inicio | `src/app/page.tsx`.                                                                              |
-| Añadir una herramienta confirmada                        | `skillGroups` en `src/content/portfolio.ts`.                                                     |
-| Completar VisionOps                                      | Su objeto dentro de `projects` en `src/content/portfolio.ts`.                                    |
-| Cambiar los apartados comunes de todas las fichas        | `src/app/projects/[slug]/page.tsx`.                                                              |
-| Cambiar colores, tamaños, márgenes o diseño móvil        | `src/app/globals.css`.                                                                           |
-| Cambiar etiquetas del menú                               | `navigation` en `src/lib/site.ts`; sus identificadores deben coincidir con los de las secciones. |
-| Cambiar el arte de portada                               | `src/components/art/generative-field.tsx` y sus estilos en `globals.css`.                        |
+| Quiero…                                                  | Dónde hacerlo                                                              |
+| -------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Cambiar mi presentación, disponibilidad o contacto       | `profile` en `src/content/portfolio.ts`.                                   |
+| Cambiar un titular o el orden de las secciones de inicio | `src/app/page.tsx`.                                                        |
+| Añadir una herramienta confirmada                        | `skillGroups` en `src/content/portfolio.ts`.                               |
+| Completar VisionOps                                      | Su objeto dentro de `projects` en `src/content/portfolio.ts`.              |
+| Cambiar los apartados comunes de todas las fichas        | `src/app/projects/[slug]/page.tsx`.                                        |
+| Cambiar colores, tamaños, márgenes o diseño móvil        | `src/app/globals.css`.                                                     |
+| Cambiar etiquetas del menú                               | `navigation` en `src/lib/site.ts`. Las rutas también alimentan el sitemap. |
+| Cambiar el arte de portada                               | `src/components/art/generative-field.tsx` y sus estilos en `globals.css`.  |
 
 ### Añadir una foto, un CV o un vídeo real
 

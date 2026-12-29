@@ -1,12 +1,12 @@
 # Estado de lorena-portfolio
 
-**28/12/2026 · Fase 02 implementada en local y pendiente de revisión y aprobación por Lorena y la conversación de dirección.**
+**29/12/2026 · Lorena aprobó la implementación de la Fase 03 y dirección dio el visto bueno técnico a 05B. Las correcciones de 05C quedan pendientes de supervisión final.**
 
-Lorena Elena Mohanu ha aprobado las [referencias de Home](docs/design-vision.md#referencias-de-home) y el [comportamiento del carrusel](docs/design-system.md#selección-de-proyectos-en-home). La web en inglés conserva su estructura y contenido. Ya permite elegir Midnight o Sand en las vistas existentes.
+Lorena Elena Mohanu aprobó la Fase 02 en `36a3b94`, incluido el cambio directo de paleta con fundido de los iconos durante 200 ms. Dirección y Lorena revisaron la implementación multipágina de 03. Se mantienen las [referencias de Home](docs/design-vision.md#referencias-de-home) y el [comportamiento previsto del carrusel](docs/design-system.md#selección-de-proyectos-en-home).
 
-**Punto de reanudación.** Lorena debe valorar el cambio directo entre Midnight y Sand después de retirar el barrido circular de 04B. Solo se funden los iconos del selector. Se corrigieron los tres nombres accesibles y se retiraron las excepciones de axe. Revisar las [evidencias de 02](docs/verification.md#fase-02) y el diff desde `3a4a988`, incluido el archivo nuevo `src/lib/theme.ts`. Lorena decide la aprobación y realiza el commit. La Fase 03 requiere otro encargo.
+**Punto de reanudación.** Dirección y Lorena deben supervisar los [resultados de 05C](docs/verification.md#prompt-05c) sobre la flecha vertical de «Back to top» y la repetición de enlaces de sección. Contrastar `out/fase03/05C/INFORME.md` y `out/fase03/05C/final/05C.diff` con los cambios locales. El diff desde `36a3b94` incluye el trabajo anterior de 03 y omite sus cinco archivos nuevos sin seguimiento, entre ellos `SectionLink`. El commit de 03 sigue pendiente y corresponde a Lorena tras la supervisión.
 
-**Última referencia local comprobada.** La auditoría 00 corresponde a `9947390`, la documentación de 01 a `7525152` y el mantenimiento 01B a `f068429`. La consolidación aprobada de Home quedó en `3a4a988`, base de 02. Al retomar el trabajo, `redesign` y `origin/redesign` apuntaban a ese commit y `main` y `origin/main` a `7525152`. Los cambios de 02 siguen sin commit.
+**Última referencia local comprobada.** La auditoría 00 corresponde a `9947390`, la documentación de 01 a `7525152`, el mantenimiento 01B a `f068429` y la consolidación de Home a `3a4a988`. La Fase 02 quedó en `36a3b94`, base limpia de 03 en `redesign`. Los cambios de 03 siguen sin commit.
 
 ## Inicio rápido para otro chat
 
@@ -16,12 +16,12 @@ Lorena Elena Mohanu ha aprobado las [referencias de Home](docs/design-vision.md#
 
 ## Qué existe y qué se ha aprobado
 
-| Área           | Aplicación local en revisión                                                                                                    | Rediseño pendiente                                                                                                                         |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Navegación     | Home, About, Selected Work, Skills y Contact son secciones de `/`. Hay una ficha, `/projects/visionops`, además de 404 y error. | `/about` con Education, Skills & Tools y Beyond Data, `/projects` y `/contact`. Conservar fichas y navegación interna en la misma pestaña. |
-| Portada y arte | El eslogan es el título. Canvas animado en el Hero y estático en contacto. Retrato geométrico provisional en About.             | Nombre como título y Lorena sentada sobre la curva que llega a Selected projects. Trasladar el nudo a Education.                           |
-| Diseño         | Midnight inicial, tema persistente, fondo común, arte adaptable y fuentes locales. Cabecera visible de altura estable.          | Compactación en 03. Optimizar los cuatro recursos aprobados del Hero y el cierre en 04.                                                    |
-| Proyectos      | Una tarjeta de VisionOps y una plantilla de nueve apartados. El almacén es una ilustración identificada.                        | Selección editorial en Home con carrusel solo si hay proyectos ocultos. Galería independiente y fichas según evidencias.                   |
+| Área           | Aplicación local                                                                                                                                       | Rediseño pendiente                                                                                                    |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Navegación     | `/`, `/about` con `#skills`, `/projects`, `/projects/visionops`, `/contact`, 404 y recuperación de errores.                                            | Composiciones definitivas de las páginas y módulos.                                                                   |
+| Portada y arte | El eslogan es el título. Canvas animado en el Hero y estático en el cierre de Home. Retrato geométrico provisional en About.                           | Nombre como título y Lorena sentada sobre la curva que llega a Selected projects. Trasladar el nudo a Education.      |
+| Diseño         | Midnight inicial, tema persistente, fondo común, arte adaptable y fuentes locales. Cabecera compartida, compactable desde 47,5 rem y estable en móvil. | Optimizar los cuatro recursos aprobados del Hero y el cierre en 04.                                                   |
+| Proyectos      | Una tarjeta de VisionOps y una plantilla de nueve apartados. El almacén es una ilustración identificada.                                               | Selección editorial en Home con carrusel solo si hay proyectos ocultos. Galería asimétrica y fichas según evidencias. |
 
 **VisionOps** procesa vídeo, detecta personas, genera vídeo anotado y permite ajustar el umbral de confianza. El seguimiento de múltiples objetos y el análisis de eventos están planificados. La web documenta el proyecto. El vídeo real y las métricas siguen pendientes.
 
@@ -34,8 +34,9 @@ La tabla es la referencia de avance. Los enlaces llevan al alcance y los criteri
 | 00     | [Auditoría técnica inicial](docs/roadmap.md#fase-00-auditoría-técnica-inicial)                                | Completada con observaciones               |
 | 01     | [Documentación y dirección](docs/roadmap.md#fase-01-documentación-y-dirección-del-proyecto)                   | Completada y aprobada por Lorena           |
 | 01B    | [Mantenimiento técnico](docs/roadmap.md#fase-01b-mantenimiento-técnico)                                       | **Aprobada con observaciones** · `f068429` |
-| 02     | [Sistema de diseño y temas](docs/roadmap.md#fase-02-sistema-de-diseño-y-temas)                                | Implementada · pendiente de aprobación     |
-| 03     | [Arquitectura multipágina y navegación](docs/roadmap.md#fase-03-arquitectura-multipágina-y-navegación)        | Pendiente                                  |
+| 02     | [Sistema de diseño y temas](docs/roadmap.md#fase-02-sistema-de-diseño-y-temas)                                | Aprobada por Lorena · `36a3b94`            |
+| 03     | [Arquitectura multipágina y navegación](docs/roadmap.md#fase-03-arquitectura-multipágina-y-navegación)        | Aprobada · 05C pendiente de supervisión    |
+| 04A    | Collar de corazón de Lorena antes de optimizar las ilustraciones                                              | Sin iniciar ni autorizar                   |
 | 04     | [Ilustraciones de Lorena](docs/roadmap.md#fase-04-preparación-de-ilustraciones-de-lorena)                     | Pendiente                                  |
 | 05     | [Hero](docs/roadmap.md#fase-05-hero)                                                                          | Pendiente                                  |
 | 06     | [Home completa](docs/roadmap.md#fase-06-home-completa)                                                        | Pendiente                                  |
@@ -54,6 +55,9 @@ Las 18 dependencias directas coinciden entre manifiesto, [lockfile](package-lock
 
 ## Últimas verificaciones
 
+- **29/12/2026 · [Prompt 05C](docs/verification.md#prompt-05c).** 108/108 pruebas en Chrome. Los diez casos nuevos fallaron en escritorio sobre 05B y pasaron con la corrección. Verificados el retorno repetido en las cinco rutas, los enlaces de sección y la flecha vertical en ambos temas. Evidencias en `out/fase03/05C/`.
+- **29/12/2026 · [Prompt 05B](docs/verification.md#prompt-05b).** 78/78 pruebas en Chrome. Foco al pasar entre móvil y escritorio, consultas de los cinco marcadores y contenido al volver con Atrás. Evidencias en `out/fase03/05B/final/`. Queda documentado el caso de `#top` escrito manualmente antes de seguir un enlace ordinario.
+- **29/12/2026 · [Fase 03](docs/verification.md#fase-03).** 63/63 pruebas en Chrome, incluidas las auditorías axe sin excepciones. Navegación, marcadores, teclado, cabecera, temas y Canvas verificados en local. Evidencias locales de cierre en `out/fase03/cierre/`.
 - **28/12/2026 · [Fase 02](docs/verification.md#fase-02).** En 04B se verificaron 66 combinaciones de ruta, tema y ancho en Chrome. Numeración del menú a 5,77:1 y 5,56:1. Se corrigieron los fondos del arte y el desplazamiento del índice. Tras el [ajuste del selector y los nombres accesibles](docs/verification.md#ajuste-posterior-a-04b) pasaron los seis controles npm y `git diff --check`, con 42/42 pruebas sin excepciones de axe.
 - **27/12/2026 · [Consolidación de Home](docs/verification.md#consolidación-de-home).** Revisión documental y de nueve PNG. Las pruebas de la aplicación siguen siendo las de 01B.
 - **25/12/2026 · [Fase 01B](docs/verification.md#fase-01b).** PowerShell nuevo e instalación aislada con `npm ci` verificados. Los avisos de desarrollo bajaron de nueve a cero y producción se mantuvo en cero. Lint, tipos, contenido, compilación, 21/21 pruebas con axe y formato aprobados. Sin regresiones observadas a 1440, 768 y 390 px.
@@ -62,20 +66,19 @@ Las 18 dependencias directas coinciden entre manifiesto, [lockfile](package-lock
 
 ## Problemas pendientes
 
-Seguimiento técnico e incidencias abiertas. La paleta compartida y la numeración del menú se verificaron en 02. El cierre al salir con Tab y el contorno del índice ya se aplican en las vistas actuales. Revalidarlos al cambiar la navegación y la ficha.
+Seguimiento técnico e incidencias abiertas. La paleta compartida y la numeración del menú se verificaron en 02. En 03 se verificaron de nuevo el cierre con Tab y el contorno del índice. Se corrigieron la selección falsa de Projects en 404 y el retorno a Home desde el pie de la ficha.
 
 | Fase | Pendientes                                                                                                                                           |
 | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 01B  | ESLint 9 sin soporte. Revisar los complementos antes de autorizar la migración a 10. Planificar el relevo de Node 22 antes del 30/04/2027.           |
-| 02   | Validar con Lorena la comodidad del cambio de tema en ambos sentidos antes de aprobar la fase.                                                       |
-| 03   | Revalidar el foco del menú, migrar anclas y pruebas, corregir Projects activo en 404 y «Back to top» de VisionOps que lleva a Home.                  |
 | 07   | Solapamiento del retrato provisional a 320 y 360 px.                                                                                                 |
 | 09   | Conservar el foco completo del índice al adaptar la ficha. Sigue pendiente la imagen Open Graph de VisionOps.                                        |
 | 11   | URL pública real, canónicas, sitemap, robots, accesibilidad, rendimiento, coherencia entre local, CI y producción y pruebas adicionales disponibles. |
 
+En **11** revisar también la [incidencia de historial de 05B](docs/verification.md#prompt-05b). Si se escribe `#top` manualmente en una Home ya abierta y se sigue un enlace ordinario, Atrás puede restaurar la URL de Home con el contenido de otra página. Se reprodujo antes y después de 05C.
+
 ## Decisiones abiertas
 
-- En 03 confirmar los destinos de «Explore my work» y «About me» y cómo tratar las anclas antiguas.
 - En 05–06 validar los cambios de composición con contenido real, especialmente entre 430 y 600 px y alrededor de 760 px. Revisar la tarjeta panorámica de VisionOps como única selección.
 - En 08 decidir si la galería combinará categorías y proyectos. Antes de publicar hará falta la URL pública real.
 
@@ -93,6 +96,11 @@ La fuente editable es [src/content/portfolio.ts](src/content/portfolio.ts). El n
 - 25/12/2026 · 01 reunió las decisiones y la planificación sin cambiar la aplicación.
 - 25/12/2026 · 01B estabilizó Node, corrigió avisos de desarrollo y revisó exclusiones y CI en `redesign`.
 - 27/12/2026 · Lorena aprobó Home en escritorio, tablet y móvil. Se conservaron las referencias y se sincronizaron las guías previas a 02.
-- 28/12/2026 · 02 incorpora los temas globales. Pendiente de revisión de Lorena y dirección, sin iniciar 03.
+- 28/12/2026 · 02 incorporó los temas globales y resolvió tres nombres accesibles. Aprobada por Lorena en `36a3b94`.
+- 29/12/2026 · Dirección y Lorena revisaron la [navegación multipágina de 03](docs/architecture.md#migración-de-la-navegación). Lorena aprobó la implementación.
+- 29/12/2026 · 05B corrigió la pérdida de foco al cruzar el límite de navegación y la pérdida de consultas en los marcadores. Dirección revisó y aprobó técnicamente la intervención.
+- 29/12/2026 · Lorena detectó la flecha diagonal y el fallo al repetir «Back to top». Dirección confirmó ambos errores y el alcance en otras secciones. 05C corrigió el icono del pie y el desplazamiento al repetir un fragmento.
+
+Antes de 04 se prevé **04A**, sin iniciar ni autorizar. El collar de corazón real de Lorena se incorporará solo a los cuatro PNG independientes del personaje. Primero se probará en Contact Midnight y se esperará su aprobación antes de continuar con los demás. Se conservarán los originales y las láminas completas de Home sin regenerar.
 
 Al cerrar una fase con permiso documental, actualizar fecha y objetivo, fila de estado, implementación real, última referencia comprobada, verificaciones y pendientes. Añadir una línea de avance y señalar el siguiente paso. Reservar el detalle histórico para [verificaciones](docs/verification.md).
